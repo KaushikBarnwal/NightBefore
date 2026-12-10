@@ -531,10 +531,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'A',
         name: 'RAG & Vector Search',
         desc: 'Embeddings, Chunking & Rerank',
-        tooltip: 'RAG: Chunking, Vector DBs, Hybrid Search & Evals (Coming Soon)',
-        soon: true,
-        soonShort: 'RAG',
-        soonMessage: 'RAG & Vector Search Architecture module is coming soon!',
+        tooltip: 'RAG: Chunking, Vector DBs, Hybrid Search & Evals (Press 7 then A)',
+        hudLabel: 'RAG & Vector Search Architecture Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="10.5" cy="10.5" r="6" stroke="#38bdf8"/>
           <path d="M20 20l-4.2-4.2" stroke="#38bdf8"/>

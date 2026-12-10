@@ -36,7 +36,8 @@ const subjectMap = {
   'react-prep.md': 'react',
   'vue-prep.md': 'vue',
   'node-prep.md': 'node',
-  'django-prep.md': 'django'
+  'django-prep.md': 'django',
+  'rag-prep.md': 'rag'
 };
 
 console.log('⚡ SynapseFlow: Syncing subjects/ -> data/*.js ...');
