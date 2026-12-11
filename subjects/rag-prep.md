@@ -50,7 +50,7 @@ markmap:
   | **Fixed-Size + Overlap** | Constant token count (e.g., 512) + 10–20% overlap | Predictable size, zero compute | Cuts sentences & code blocks mid-thought |
   | **Recursive Character** | Hierarchy: `\n\n` → `\n` → `. ` → ` ` | Respects paragraphs when possible | Still blind to semantic topic shifts |
   | **Semantic Chunking** | Splits when adjacent sentence cosine similarity drops | Topic-coherent chunks | Slow (embeds every sentence); threshold tuning |
-  | **Structure / Markdown** | Splits on `#`, `##`, ` ``` `, HTML tags | Preserves sections, tables, code | Huge variance in chunk sizes |
+  | **Structure / Markdown** | Splits on `#`, `##`, code fences, HTML tags | Preserves sections, tables, code | Huge variance in chunk sizes |
   | **Parent-Child (Small-to-Big)** | Embed small child (128 tok); return parent (1024 tok) | Sharp retrieval + rich generation context | Higher storage; duplicate parent dedup needed |
   | **Late Chunking** | Embed full doc (up to 8k tok) first, then pool per chunk | Preserves pronouns & doc-wide coreference | Requires long-context embedding model |
 - **Semantic Chunking Drop Detector**:
@@ -106,6 +106,10 @@ markmap:
   - **FP32 → FP16**: $2\times$ memory savings, negligible accuracy loss
   - **Scalar Quantization (Int8)**: Maps floats to 8-bit integers ($4\times$ savings, ~99% recall retained)
   - **Binary Quantization**: Compresses each float to 1 bit (`sign(x)`) $\rightarrow$ **$32\times$ RAM reduction** + ultra-fast XOR/popcount Hamming distance, paired with FP32 **asymmetric rescoring** on Top-100
+- **Embedding Model Selection & Domain Fine-Tuning**
+  - **MTEB Benchmark Caveat**: High MTEB leaderboard scores don't guarantee domain recall (e.g., legal/medical/code); always benchmark on your own golden queries
+  - **Fine-Tuning Embeddings**: Train Bi-Encoder with **Contrastive / InfoNCE Loss** using `(query, positive_chunk, hard_negative_chunk)` triplets
+  - **Index Incompatibility Trap**: Never query an index with a different embedding model (or version) than the one used at ingestion — vector spaces are incompatible!
 
 ## 4. Vector Databases & ANN Indexing
 ### Exact k-NN vs ANN
@@ -135,6 +139,9 @@ markmap:
   - `pgvector` (Postgres): Best when you already run Postgres and need ACID joins under ~5–10M vectors
   - `Qdrant` / `Milvus` / `Weaviate`: Dedicated distributed vector engines with native hybrid search, quantization, and single-stage filtering
   - `Pinecone`: Serverless managed convenience; `FAISS`: Embedded in-memory C++/Python library (not a full DB)
+- **Back-of-the-Envelope RAM Sizing** *(Interview Math)*:
+  - Formula: $\text{RAM} \approx N \times (d \times 4\text{ bytes} + M \times 8\text{ bytes})$ for FP32 HNSW
+  - Example (**10M vectors, 1536-dim, M=16**): $10\text{M} \times (6144 + 128)\text{ B} \approx \mathbf{62.7\text{ GB}}$ RAM (drops to **~16 GB** with Int8 or **~3 GB** with Binary Quantization)
 
 ## 5. Advanced Retrieval & Query Transformation
 ### Pre-Retrieval Query Optimization
@@ -224,7 +231,7 @@ markmap:
 ## 9. Production Scaling, Caching & Security
 ### Caching & Latency Budget
 - **Semantic Caching (Redis / GPTCache)**:
-  - Embed user query $\rightarrow$ if nearest cached query has cosine sim $\ge 0.95$, return cached answer in **~40ms** at **$0 LLM cost**
+  - Embed user query $\rightarrow$ if nearest cached query has cosine sim $\ge 0.95$, return cached answer in **~40ms** at **zero LLM cost**
   - **Trap**: Never hit a shared semantic cache across different RBAC roles or time-sensitive queries (`"my order status"`)!
 - **Typical 1.2s E2E Latency Budget**:
   - Query Embedding (~30ms) + Hybrid Vector/BM25 (~40ms) + Cross-Encoder Rerank (~120ms) + LLM TTFT (~300ms) + Token Streaming (~700ms)
@@ -249,3 +256,10 @@ markmap:
   - Kafka/CDC event stream $\rightarrow$ incremental SHA-256 diffing + `doc_id` tombstone cleanup + **Time-decay scoring boost** at retrieval time
 - **Scenario D: "Summarize Risks Across 5,000 Contracts" (Global Synthesis)**
   - Explain why standard Top-$K$ similarity fails (only sees 5–10 chunks!) $\rightarrow$ Propose **GraphRAG Global Search** (Community Summaries + Map-Reduce) or hierarchical map-reduce summaries
+- **Scenario E: Structured + Unstructured Hybrid ("How many orders did Acme place in Q3?")**
+  - Explain why Vector RAG fails aggregations (`COUNT`, `SUM`, `AVG`) $\rightarrow$ Use **Query Router** to dispatch analytical queries to **Text-to-SQL / Tool APIs** and narrative queries to Vector RAG
+### Systematic RAG Debugging Playbook
+- **1. Inspect Parsed Text First**: Are PDF tables mangled or chunks cutting mid-sentence? (Garbage in $\rightarrow$ garbage out)
+- **2. Check `Recall@50` (Retrieval Failure)**: If gold chunk isn't in Top-50 $\rightarrow$ add **Hybrid Search (BM25 + Dense)**, **Contextual Retrieval**, or **Query Rewriting**
+- **3. Check `Recall@5` vs `Recall@50` (Ranking Failure)**: Gold chunk is in Top-50 but not Top-5 $\rightarrow$ add **Cross-Encoder Reranker**
+- **4. Check Faithfulness (Generation Failure)**: Gold chunk IS in Top-5 but LLM ignores/hallucinates $\rightarrow$ apply **Lost-in-the-Middle reorder**, tighten grounding prompt, or upgrade LLM
