@@ -556,10 +556,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'C',
         name: 'LangGraph & Agents',
         desc: 'StateGraph, Cycles & HITL',
-        tooltip: 'LangGraph: Stateful Workflows, Checkpointing & Multi-Agent (Coming Soon)',
-        soon: true,
-        soonShort: 'LangGraph',
-        soonMessage: 'LangGraph & Stateful Agents module is coming soon!',
+        tooltip: 'LangGraph: Stateful Workflows, Checkpointing & Multi-Agent (Press 7 then C)',
+        hudLabel: 'LangGraph & Stateful Agents Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="6" cy="6" r="2.5" stroke="#a855f7" fill="rgba(168,85,247,0.2)"/>
           <circle cx="18" cy="6" r="2.5" stroke="#38bdf8" fill="rgba(56,189,248,0.2)"/>

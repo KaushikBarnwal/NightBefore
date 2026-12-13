@@ -38,7 +38,8 @@ const subjectMap = {
   'node-prep.md': 'node',
   'django-prep.md': 'django',
   'rag-prep.md': 'rag',
-  'langchain-prep.md': 'langchain'
+  'langchain-prep.md': 'langchain',
+  'langgraph-prep.md': 'langgraph'
 };
 
 console.log('⚡ SynapseFlow: Syncing subjects/ -> data/*.js ...');
