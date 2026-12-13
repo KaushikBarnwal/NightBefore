@@ -544,10 +544,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'B',
         name: 'LangChain & LCEL',
         desc: 'Runnables, Tools & Memory',
-        tooltip: 'LangChain: LCEL Pipes, Structured Output & Tools (Coming Soon)',
-        soon: true,
-        soonShort: 'LangChain',
-        soonMessage: 'LangChain & LCEL Architecture module is coming soon!',
+        tooltip: 'LangChain: LCEL Pipes, Structured Output, Tools & Memory (Press 7 then B)',
+        hudLabel: 'LangChain & LCEL Architecture Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="#22c55e"/>
           <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="#4ade80"/>
