@@ -1949,6 +1949,11 @@ body.active-recall-active:not(.active-recall-reveal-all) .recall-mask:not(.recal
     font-size: 0.72rem;
   }
 
+  .hud-item:first-child {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .hud-item:not(:first-child) {
     display: none;
   }
@@ -1988,10 +1993,13 @@ body.active-recall-active:not(.active-recall-reveal-all) .recall-mask:not(.recal
   }
 
   .lang-switcher {
-    bottom: 50px;
+    top: auto;
+    bottom: 48px;
     right: 12px;
+    height: auto;
     padding: 3px;
     max-width: calc(100vw - 24px);
+    overflow-x: auto;
   }
 
   .lang-pill-btn {
