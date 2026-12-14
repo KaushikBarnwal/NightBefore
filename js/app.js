@@ -574,6 +574,9 @@
       expandCategory(parentCatId);
     }
     disarmChord();
+    if (isMobileViewport()) {
+      closeMobileSidebar();
+    }
     loadSubject(subjectId, currentDepth);
 
     const scrollActiveBtn = () => {
@@ -695,10 +698,31 @@
     }
   }
 
+  function isMobileViewport() {
+    return window.innerWidth <= 768;
+  }
+
+  function syncSidebarBackdrop() {
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (!sidebar || !backdrop) return;
+    const isOpenMobile = isMobileViewport() && !sidebar.classList.contains('collapsed');
+    backdrop.classList.toggle('visible', isOpenMobile);
+  }
+
+  function closeMobileSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar && isMobileViewport() && !sidebar.classList.contains('collapsed')) {
+      sidebar.classList.add('collapsed');
+      syncSidebarBackdrop();
+    }
+  }
+
   function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
     if (sidebar) {
       sidebar.classList.toggle('collapsed');
+      syncSidebarBackdrop();
       setTimeout(() => {
         if (mmInstance) mmInstance.fit();
       }, 260);
@@ -824,6 +848,11 @@
   function init() {
     renderSidebar();
     setupSvgRecallInteractions();
+    if (isMobileViewport()) {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) sidebar.classList.add('collapsed');
+      syncSidebarBackdrop();
+    }
     if (!window.markmap) {
       console.error('Markmap library failed to load from CDN');
       return;
@@ -895,11 +924,15 @@
   window.resetFit = resetFit;
   window.handleSearch = handleSearch;
   window.toggleSidebar = toggleSidebar;
+  window.closeMobileSidebar = closeMobileSidebar;
   window.toggleShortcutsFooter = toggleShortcutsFooter;
   window.toggleFullscreen = toggleFullscreen;
   window.toggleCategory = toggleCategory;
   window.showToast = showToast;
 
   window.addEventListener('load', init);
-  window.addEventListener('resize', () => { if (mmInstance) mmInstance.fit(); });
+  window.addEventListener('resize', () => {
+    syncSidebarBackdrop();
+    if (mmInstance) mmInstance.fit();
+  });
 })();

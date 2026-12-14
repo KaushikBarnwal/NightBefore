@@ -363,8 +363,22 @@ header {
   flex: 1;
   width: 100vw;
   height: calc(100vh - 60px);
+  height: calc(100dvh - 60px);
   overflow: hidden;
   position: relative;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 75;
+}
+
+.sidebar-backdrop.visible {
+  display: block;
 }
 
 /* Left Subjects Navigation Sidebar — Fixed frame, docked zones */
@@ -1791,4 +1805,214 @@ body.active-recall-active:not(.active-recall-reveal-all) .recall-mask:not(.recal
 @keyframes fadeIn {
   from { opacity: 0; transform: translate(-50%, -8px); }
   to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN (Tablet & Mobile)
+   ============================================================================ */
+#mindmap-svg {
+  touch-action: none;
+}
+
+@media (max-width: 1024px) {
+  header {
+    padding: 10px 16px;
+    gap: 14px;
+  }
+
+  .brand-text p {
+    display: none;
+  }
+
+  .toolbar {
+    gap: 8px;
+  }
+
+  .tool-btn {
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    height: auto;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand-title-wrap {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .sidebar-toggle-btn,
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-text h1 {
+    font-size: 0.96rem;
+  }
+
+  .brand-text p {
+    display: none;
+  }
+
+  .toolbar {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .depth-btn {
+    padding: 4px 7px;
+    font-size: 0.7rem;
+  }
+
+  .tool-btn {
+    padding: 6px 8px;
+  }
+
+  .tool-btn span {
+    display: none;
+  }
+
+  .tool-btn[onclick="toggleFullscreen()"] {
+    display: none;
+  }
+
+  .nav-center {
+    order: 3;
+    width: 100%;
+  }
+
+  .search-wrap,
+  .search-input:focus {
+    max-width: 100%;
+  }
+
+  .search-input {
+    padding: 7px 14px 7px 34px;
+    font-size: 0.8rem;
+  }
+
+  .search-kbd-hint {
+    display: none;
+  }
+
+  .studio-layout {
+    height: auto;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Slide-over Mobile Drawer */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: min(82vw, 300px);
+    z-index: 80;
+    transform: translateX(0);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.65);
+  }
+
+  .sidebar.collapsed {
+    width: min(82vw, 300px);
+    transform: translateX(-105%);
+    pointer-events: none;
+    border-right: none;
+  }
+
+  .sidebar-footer,
+  .cat-shortcut,
+  .sub-shortcut,
+  .lang-switcher-kbd {
+    display: none !important;
+  }
+
+  /* Compact Mobile HUD */
+  .hud-bar {
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100vw - 24px);
+    padding: 6px 12px;
+    gap: 8px;
+    font-size: 0.72rem;
+  }
+
+  .hud-item:not(:first-child) {
+    display: none;
+  }
+
+  #hud-subject-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .recall-banner {
+    top: 8px;
+    max-width: calc(100vw - 20px);
+    padding: 8px 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .recall-banner-title {
+    font-size: 0.76rem;
+  }
+
+  .recall-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .recall-ctrl-btn {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+
+  .recall-ctrl-btn kbd {
+    display: none;
+  }
+
+  .lang-switcher {
+    bottom: 50px;
+    right: 12px;
+    padding: 3px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .lang-pill-btn {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+  }
+
+  .synapse-toast {
+    max-width: calc(100vw - 24px);
+    font-size: 0.76rem;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-text h1 {
+    font-size: 0.88rem;
+  }
+
+  .depth-btn {
+    padding: 4px 5px;
+    font-size: 0.66rem;
+  }
 }
