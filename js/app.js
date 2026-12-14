@@ -770,7 +770,7 @@
     if (wasCollapsed) {
       expandCategory(catId);
       const cat = categoryById.get(catId);
-      if (cat) armChord(cat.key);
+      if (cat && !isMobileViewport()) armChord(cat.key);
     } else {
       targetEl.classList.add('collapsed');
       disarmChord();

@@ -1807,6 +1807,10 @@ body.active-recall-active:not(.active-recall-reveal-all) .recall-mask:not(.recal
   to { opacity: 1; transform: translate(-50%, 0); }
 }
 
+.mobile-touch-footer {
+  display: none;
+}
+
 /* ============================================================================
    RESPONSIVE DESIGN (Tablet & Mobile)
    ============================================================================ */
@@ -1937,6 +1941,21 @@ body.active-recall-active:not(.active-recall-reveal-all) .recall-mask:not(.recal
   .sub-shortcut,
   .lang-switcher-kbd {
     display: none !important;
+  }
+
+  .mobile-touch-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(10, 13, 20, 0.96);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   /* Compact Mobile HUD */
