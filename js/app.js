@@ -191,7 +191,6 @@
         }
         el.innerHTML = output.join('\n');
       }
-
       const preEl = el.parentElement;
       if (preEl && preEl.tagName === 'PRE') {
         preEl.classList.toggle('is-scrollable', preEl.scrollWidth > preEl.clientWidth + 2);
@@ -853,16 +852,13 @@
   function setupCodeBlockDragScroll() {
     const svg = document.getElementById('mindmap-svg');
     if (!svg) return;
-
     let dragState = null;
-
     const getScrollablePre = (target) => {
       if (!target || typeof target.closest !== 'function') return null;
       const pre = target.closest('.markmap-foreign pre');
       if (!pre) return null;
       return pre.scrollWidth > pre.clientWidth + 2 ? pre : null;
     };
-
     // Prevent D3 zoom/pan from hijacking pointer/touch gestures inside overflowing code blocks
     svg.addEventListener('pointerdown', (e) => {
       const pre = getScrollablePre(e.target);
@@ -870,21 +866,18 @@
         e.stopImmediatePropagation();
       }
     });
-
     svg.addEventListener('touchstart', (e) => {
       const pre = getScrollablePre(e.target);
       if (pre) {
         e.stopImmediatePropagation();
       }
     }, { passive: true });
-
     svg.addEventListener('touchmove', (e) => {
       const pre = getScrollablePre(e.target);
       if (pre) {
         e.stopImmediatePropagation();
       }
     }, { passive: true });
-
     // Desktop mouse hold-and-drag horizontal scroll inside overflowing code blocks
     svg.addEventListener('mousedown', (e) => {
       if (e.button !== 0) return;
@@ -898,20 +891,17 @@
       };
       pre.classList.add('is-dragging-scroll');
     });
-
     window.addEventListener('mousemove', (e) => {
       if (!dragState) return;
       const dx = e.clientX - dragState.startX;
       dragState.pre.scrollLeft = dragState.startScrollLeft - dx;
       e.preventDefault();
     });
-
     window.addEventListener('mouseup', () => {
       if (!dragState) return;
       dragState.pre.classList.remove('is-dragging-scroll');
       dragState = null;
     });
-
     // Horizontal trackpad swipe or Shift+Wheel scrolls code box instead of zooming SVG
     svg.addEventListener('wheel', (e) => {
       const pre = getScrollablePre(e.target);
