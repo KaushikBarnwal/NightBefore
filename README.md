@@ -2,7 +2,7 @@
 ### The Last Tab You Open Before a Tech Interview
 *(Python • Java • DSA • Operating Systems • Computer Networking • SQL & Databases • Full-Stack Web • Docker & K8s • GenAI, RAG, LangChain & LangGraph)*
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38bdf8?style=for-the-badge&logo=github)](https://kaushikbarnwal.github.io/SynapseFlow/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Firebase_Hosting-38bdf8?style=for-the-badge&logo=firebase)](https://nightbefore-a42aa.web.app/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e?style=for-the-badge)](index.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a855f7?style=for-the-badge)](LICENSE)
 
@@ -10,7 +10,7 @@
 
 Instead of flipping through 50-page PDFs or flat Notion checklists, NightBefore turns dense engineering concepts into organic, expandable mindmaps with instant active-recall testing, multi-line syntax cheatsheets, and a dark-neon terminal aesthetic.
 
-👉 **Try it live here:** [https://kaushikbarnwal.github.io/SynapseFlow/](https://kaushikbarnwal.github.io/SynapseFlow/)
+👉 **Try it live here:** [https://nightbefore-a42aa.web.app/](https://nightbefore-a42aa.web.app/)
 
 ---
 
@@ -46,7 +46,7 @@ flowchart TD
 ```
 
 ### 1. 🌐 The Web Studio *(Best for Studying & Sharing)*
-- **Live on GitHub Pages**: [https://kaushikbarnwal.github.io/SynapseFlow/](https://kaushikbarnwal.github.io/SynapseFlow/)
+- **Live on Firebase Hosting**: [https://nightbefore-a42aa.web.app/](https://nightbefore-a42aa.web.app/)
 - **Run Locally**: Clone the repo and double-click **[`index.html`](index.html)** in any browser. It runs completely standalone with zero build steps or server setup.
 
 ### 2. 💻 Inside VS Code *(Best for Taking Notes)*
@@ -76,7 +76,7 @@ I intentionally kept the stack lightweight, robust, and dependency-free:
 ## 📂 Project Structure
 
 ```text
-SynapseFlow/
+NightBefore/
 ├── subjects/                     # 📚 Raw Markdown curricula (edit freely in VS Code!)
 │   ├── java-prep.md              # Java internals, JVM memory, Concurrency & Collections
 │   ├── python-prep.md            # Python data model, GIL, OOP, Generators & Memory
@@ -166,5 +166,5 @@ Here is the exact method I use to study and retain these concepts:
 ## 👤 Author
 
 **Kaushik Barnwal**  
-- 🌐 Live Project: [https://kaushikbarnwal.github.io/SynapseFlow/](https://kaushikbarnwal.github.io/SynapseFlow/)
+- 🌐 Live Project: [https://nightbefore-a42aa.web.app/](https://nightbefore-a42aa.web.app/)
 - ⭐ If you find this project helpful for your own interview preparation, feel free to star the repo!
