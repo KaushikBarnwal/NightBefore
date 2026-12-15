@@ -1,14 +1,14 @@
-# 👨‍💻 SynapseFlow
-### The Visual Knowledge Engine & Active Recall System for Software Engineers
-*(Python • Java • Operating Systems • Computer Networking • SQL & Databases • Git & GitHub • Docker • Kubernetes • Postman & APIs)*
+# 🌙 NightBefore
+### The Last Tab You Open Before a Tech Interview
+*(Python • Java • DSA • Operating Systems • Computer Networking • SQL & Databases • Full-Stack Web • Docker & K8s • GenAI, RAG, LangChain & LangGraph)*
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38bdf8?style=for-the-badge&logo=github)](https://kaushikbarnwal.github.io/SynapseFlow/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e?style=for-the-badge)](index.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a855f7?style=for-the-badge)](LICENSE)
 
-**SynapseFlow** is my personal interactive visual knowledge engine designed to master computer science fundamentals and ace technical interviews. 
+**NightBefore** is an interactive visual mindmap & active-recall engine designed to help you revise computer science fundamentals fast right before technical interviews. 
 
-Instead of flipping through 50-page PDFs or flat Notion checklists, I built SynapseFlow to turn dense engineering concepts into organic, expandable mindmaps with instant active-recall testing, multi-line syntax cheatsheets, and a dark-neon terminal aesthetic.
+Instead of flipping through 50-page PDFs or flat Notion checklists, NightBefore turns dense engineering concepts into organic, expandable mindmaps with instant active-recall testing, multi-line syntax cheatsheets, and a dark-neon terminal aesthetic.
 
 👉 **Try it live here:** [https://kaushikbarnwal.github.io/SynapseFlow/](https://kaushikbarnwal.github.io/SynapseFlow/)
 
@@ -22,17 +22,17 @@ When prepping for tech interviews across multiple domains (Python, Java, OS, Net
 2. **Passive Reading vs. Active Recall**: Staring at solved answers tricks your brain into thinking you know it. I needed a tool that hides the answers by default and forces me to explain the mechanics before expanding.
 3. **Setup Friction**: I wanted an app that anyone (including interviewers or peers) can open with a single click—no `npm install`, no Docker containers, no CORS configuration, and 100% offline-ready.
 
-So I engineered SynapseFlow.
+So I engineered NightBefore.
 
 ---
 
-## 🚀 How to Use SynapseFlow
+## 🚀 How to Use NightBefore
 
 I designed the project with two distinct workflows:
 
 ```mermaid
 flowchart TD
-    Start["👨‍💻 SynapseFlow Knowledge Base"] --> OptionA["🌐 1. Live Web Studio (Instant & Zero-Setup)"]
+    Start["🌙 NightBefore Knowledge Base"] --> OptionA["🌐 1. Live Web Studio (Instant & Zero-Setup)"]
     Start --> OptionB["💻 2. Inside VS Code (For Editing & Writing Notes)"]
     OptionA --> A1["Open index.html in any browser or visit GitHub Pages:
 • Collapsible subject sidebar

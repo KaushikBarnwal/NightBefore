@@ -1,4 +1,4 @@
-// SynapseFlow Automatic Curriculum Synchronizer
+// NightBefore Automatic Curriculum Synchronizer
 // Reads pure Markdown from subjects/ and compiles to offline-safe Zero-CORS data/*.js scripts.
 const fs = require('fs');
 const path = require('path');
@@ -42,7 +42,7 @@ const subjectMap = {
   'langgraph-prep.md': 'langgraph'
 };
 
-console.log('⚡ SynapseFlow: Syncing subjects/ -> data/*.js ...');
+console.log('🌙 NightBefore: Syncing subjects/ -> data/*.js ...');
 
 Object.entries(subjectMap).forEach(([file, key]) => {
   const filePath = path.join(subjectsDir, file);

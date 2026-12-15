@@ -1,5 +1,5 @@
 /**
- * SynapseFlow Studio Client Logic
+ * NightBefore Studio Client Logic
  * Renders sidebar dynamically from window.SYNAPSE_REGISTRY and lazy-loads data/*.js on demand.
  */
 (function () {

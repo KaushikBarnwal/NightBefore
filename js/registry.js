@@ -1,5 +1,5 @@
 /**
- * SynapseFlow Curriculum Registry
+ * NightBefore Curriculum Registry
  * Single source of truth for all divisions, subjects, SVG icons, chord keys, and HUD labels.
  * Adding a new subject only requires adding an entry here + creating subjects/<id>-prep.md.
  */

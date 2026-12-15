@@ -142,7 +142,7 @@ foreignObject pre code, .markmap-node pre code, pre code {
 }
 
 /* ── Highlight.js Theme Override ──────────────────────────────────────
-   Replace amber/golden default tones with SynapseFlow's cyber palette.
+   Replace amber/golden default tones with NightBefore's cyber palette.
    Order matters: these must come AFTER any bundled hljs theme CSS.     */
 
 /* Keywords: if, for, while, return, static, void, class, public… */
@@ -1148,7 +1148,7 @@ foreignObject {
   width: max-content !important;
 }
 
-/* SYNAPSEFLOW HIGH-TECH COMPARISON TABLE STYLING */
+/* NIGHTBEFORE HIGH-TECH COMPARISON TABLE STYLING */
 .markmap-foreign table,
 .markmap-foreign-testing-max table {
   border-collapse: separate !important;
