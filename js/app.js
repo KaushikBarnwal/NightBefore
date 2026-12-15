@@ -667,14 +667,17 @@
     return hasMatch;
   }
 
-  function handleSearch() {
-    const query = document.getElementById('search-input').value.toLowerCase().trim();
+  let searchDebounceTimer = null;
+  function executeSearch() {
+    const input = document.getElementById('search-input');
+    const query = input ? input.value.toLowerCase().trim() : '';
     document.querySelectorAll('.search-highlight').forEach(el => el.classList.remove('search-highlight'));
     if (!query) {
       if (currentRoot && mmInstance) {
         applyDepthToNode(currentRoot, currentDepth);
         mmInstance.setData(currentRoot);
         mmInstance.fit();
+        setTimeout(refreshNodeEnhancements, 60);
       }
       return;
     }
@@ -682,6 +685,7 @@
       applyDepthToNode(currentRoot, currentDepth);
       searchAndExpandTree(currentRoot, query);
       mmInstance.setData(currentRoot);
+      setTimeout(refreshNodeEnhancements, 60);
     }
 
     let firstMatch = null;
@@ -700,6 +704,16 @@
         }
       } catch (e) {}
     }
+  }
+
+  function handleSearch() {
+    if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+    const input = document.getElementById('search-input');
+    if (!input || !input.value.trim()) {
+      executeSearch();
+      return;
+    }
+    searchDebounceTimer = setTimeout(executeSearch, 180);
   }
 
   function isMobileViewport() {
@@ -1000,9 +1014,13 @@
   window.toggleCategory = toggleCategory;
   window.showToast = showToast;
 
+  let resizeFitTimer = null;
   window.addEventListener('load', init);
   window.addEventListener('resize', () => {
     syncSidebarBackdrop();
-    if (mmInstance) mmInstance.fit();
+    if (resizeFitTimer) clearTimeout(resizeFitTimer);
+    resizeFitTimer = setTimeout(() => {
+      if (mmInstance) mmInstance.fit();
+    }, 120);
   });
 })();
