@@ -9,41 +9,66 @@ markmap:
 
 # 🧩 Low-Level System Design (LLD)
 
-## 1. OOP Foundations & Design Thinking
+## 1. OOP Foundations, UML & Design Thinking
 ### Core OOP Pillars in Machine Coding
 - **Encapsulation**: Hide mutable internal state behind validated methods (\`balance\` mutated only via \`deposit()\` / \`withdraw()\`)
 - **Abstraction**: Expose clean interfaces (\`PaymentProcessor.pay()\`) while hiding provider-specific SDKs
-- **Composition over Inheritance**: Favor \`has-a\` injected strategies (\`Car\` has \`Engine\`) over deep inheritance trees that break when requirements diverge
+- **Polymorphism**: Runtime method dispatch (\`shape.area()\`) lets callers treat subtypes uniformly without \`instanceof\` / \`type()\` checks
+- **Composition over Inheritance**: Favor \`has-a\` injected strategies (\`Car\` has \`Engine\`) over deep \`is-a\` trees that break when behaviors mix independently
+### UML Class Relationships (Interview Essentials)
+- **Association** (\`knows-a\`): Independent objects interacting (\`Doctor\` $\\leftrightarrow$ \`Patient\`)
+- **Aggregation** (\`has-a\`, weak ownership): Container holds items that survive container deletion (\`Department\` $\\diamond\\rightarrow$ \`Teacher\`)
+- **Composition** (\`owns-a\`, strong lifecycle): Child dies with parent (\`House\` $\\blacklozenge\\rightarrow$ \`Room\`)
+- **Realization vs Generalization**: \`implements Interface\` (dashed arrow) vs \`extends BaseClass\` (solid arrow)
 ### LLD Interview 5-Step Framework
-- **1. Clarify Requirements & Entities**: Actors, core use cases, edge cases, concurrency needs
-- **2. Identify Core Classes & Interfaces**: Nouns $\\rightarrow$ Classes; Verbs $\\rightarrow$ Methods
-- **3. Apply Patterns & SOLID**: Decouple volatile rules (pricing, notifications, eviction) via interfaces
-- **4. Handle Concurrency & State**: Locks, atomic transitions, thread-safe collections
-- **5. Walk Through Extensibility**: Show how adding a new payment mode or vehicle type needs **zero** edits to existing code
+- **1. Clarify Requirements & Scope**: Core use cases, actors, edge cases, concurrency expectations
+- **2. Identify Entities & Relationships**: Nouns $\\rightarrow$ Classes/Enums; Verbs $\\rightarrow$ Methods/Services
+- **3. Apply SOLID & Patterns**: Decouple volatile rules (pricing, allocation, notifications) behind interfaces
+- **4. Handle Concurrency & Exceptions**: Locks, atomic state transitions, custom domain exceptions
+- **5. Walk Through Extensibility**: Prove adding a new vehicle type, split type, or payment method requires **zero** edits to existing classes
 
 ## 2. SOLID Principles (With Interview Traps)
-### The 5 Principles
-- **S — Single Responsibility (SRP)**: One class = one reason to change (separate \`OrderValidator\`, \`OrderRepository\`, \`EmailNotifier\`)
-- **O — Open/Closed (OCP)**: Open for extension, closed for modification — add new discount rules via a \`DiscountStrategy\` interface instead of growing \`if/elif\` chains
-- **L — Liskov Substitution (LSP)**: Subtypes must honor parent contracts without throwing unexpected exceptions (\`Square\` inheriting \`Rectangle.setWidth()\` violates LSP!)
+### The 5 Principles & Violations
+- **S — Single Responsibility (SRP)**: One class = one reason to change
+  - *Violation*: \`Invoice\` calculating tax, saving to MySQL, AND emailing PDFs $\\rightarrow$ split into \`TaxCalculator\`, \`InvoiceRepository\`, \`InvoiceNotifier\`
+- **O — Open/Closed (OCP)**: Open for extension, closed for modification
+  - *Fix*: Replace growing \`if type == "VIP": ... elif type == "FESTIVAL": ...\` blocks with an injected \`DiscountStrategy\` interface
+- **L — Liskov Substitution (LSP)**: Subtypes must honor parent contracts without surprising callers or throwing \`UnsupportedOperationException\`
+  - *Classic Trap*: \`Square extends Rectangle\` — calling \`rect.setWidth(5); rect.setHeight(10); assert rect.area() == 50\` breaks if \`Square\` mutates both sides!
 - **I — Interface Segregation (ISP)**: Split fat interfaces (\`Worker.work()\`, \`eat()\`) into focused roles (\`Workable\`, \`Feedable\`) so \`Robot\` isn't forced to implement \`eat()\`
-- **D — Dependency Inversion (DIP)**: High-level business logic depends on abstractions (\`PaymentGateway\` interface), not concrete \`StripeClient\`
+- **D — Dependency Inversion (DIP)**: High-level business logic depends on abstractions (\`PaymentGateway\` interface), not low-level \`StripeClient\` — enables effortless unit testing with mocks!
 
-## 3. Essential Design Patterns
+## 3. Essential Design Patterns (With Code)
 ### Creational Patterns
-- **Singleton (Thread-Safe Double-Checked Locking)**: Ensures 1 shared config/pool instance; beware global hidden state in unit tests!
-- **Factory / Abstract Factory**: Centralizes object creation (\`NotificationFactory.create("SMS")\`) so callers stay decoupled from concrete classes
-- **Builder**: Constructs complex objects with many optional parameters cleanly (\`HttpRequest.builder().url(...).timeout(5).build()\`)
+- **Singleton (Thread-Safe Double-Checked Locking)**:
+  \`\`\`java
+  public class ConfigManager {
+      // [KEY IDEA] volatile prevents instruction reordering so threads never observe a half-initialized object:
+      private static [hl]volatile[/hl] ConfigManager instance;
+      private ConfigManager() {}
+
+      public static ConfigManager getInstance() {
+          if (instance == null) {
+              synchronized (ConfigManager.class) {
+                  if (instance == null) {
+                      [hl]instance = new ConfigManager();[/hl]
+                  }
+              }
+          }
+          return instance;
+      }
+  }
+  \`\`\`
+  - *Interview Gotcha*: Mention **Enum Singleton** in Java (prevents Reflection & Serialization attacks) and testability trade-offs of global singletons!
+- **Factory & Abstract Factory**: Centralizes creation (\`NotificationFactory.create("SMS")\`); Abstract Factory creates families of matching objects (\`DarkThemeFactory\` $\\rightarrow$ \`DarkButton\` + \`DarkModal\`)
+- **Builder Pattern**: Avoids telescoping constructors (\`new HttpRequest(a, null, null, 5, true, null)\`) via fluent chained setters + \`.build()\` validation
 ### Structural Patterns
-- **Adapter**: Bridges incompatible interfaces (wrapping legacy \`OldXmlParser\` behind \`JsonParser\`)
-- **Decorator**: Dynamically wraps objects to stack behaviors (\`BufferedReader(FileReader(...))\`, Coffee + Milk + Sugar) without subclass explosion
-- **Facade / Proxy**: Facade simplifies a complex subsystem; Proxy adds lazy loading, caching, or access control transparently
+- **Adapter**: Wraps an incompatible legacy/3rd-party interface (\`LegacyXmlApi\`) behind the interface your app expects (\`JsonDataProvider\`)
+- **Decorator**: Stacks responsibilities dynamically at runtime (\`new BufferedReader(new FileReader(...))\`, \`MilkDecorator(Espresso)\`) without combinatorial subclass explosion
+- **Facade**: Provides one clean unified entry point (\`OrderFacade.placeOrder()\`) over complex subsystems (Inventory + Payment + Shipping)
+- **Proxy**: Controls access to a real object (Lazy virtual proxy, Auth protection proxy, Caching proxy)
 ### Behavioral Patterns
-- **Strategy** *(Most Asked in LLD!)*: Swaps algorithms at runtime (\`PricingStrategy\`: \`HourlyPricing\` vs \`SurgePricing\` vs \`WeekendPricing\`)
-- **Observer (Pub/Sub)**: Decouples state changes from listeners (Stock ticker notifying \`MobileAlert\` & \`DashboardUI\`)
-- **State**: Models finite state machines cleanly (Vending Machine / Order lifecycle: \`Idle\` $\\rightarrow$ \`HasMoney\` $\\rightarrow$ \`Dispensing\`) — eliminates giant \`switch(state)\` blocks
-- **Command**: Encapsulates actions as objects (\`execute()\`, \`undo()\`) for Undo/Redo stacks and job queues
-- **Strategy + Factory Pattern in Python**:
+- **Strategy** *(Most Asked in LLD!)*: Swaps algorithms cleanly at runtime (\`PricingStrategy\`: \`HourlyPricing\` vs \`WeekendSurgePricing\`)
   \`\`\`python
   from abc import ABC, abstractmethod
 
@@ -67,12 +92,19 @@ markmap:
       def checkout(self, hours: float) -> float:
           return [hl]self._strategy.calculate(hours)[/hl]
   \`\`\`
+- **Observer (Pub/Sub)**: Subject maintains listener list and notifies subscribers on state changes (\`OrderStatus\` $\\rightarrow$ \`SmsListener\`, \`AnalyticsListener\`)
+- **State Pattern**: Encapsulates state-specific behavior into separate classes (\`IdleState\`, \`HasCoinState\`, \`DispensingState\`) — eliminates giant \`switch(state)\` blocks!
+- **Chain of Responsibility**: Passes request along handler pipeline until handled (Middleware auth $\\rightarrow$ rate limit $\\rightarrow$ validation; Logger \`INFO\` $\\rightarrow$ \`WARN\` $\\rightarrow$ \`ERROR\`)
+- **Command**: Encapsulates actions as objects (\`execute()\`, \`undo()\`) for Undo/Redo stacks and job queues
 
 ## 4. Concurrency & Thread-Safe LLD
-### Locking & Synchronization
-- **Fine-Grained Locking**: Lock per \`slot_id\` or \`account_id\` (ordered by ID to prevent **deadlocks**) instead of 1 coarse global lock
-- **Optimistic Concurrency (CAS / Version Column)**: Read \`(seat_status, version=3)\` $\\rightarrow$ \`UPDATE seats SET status='BOOKED', version=4 WHERE id=? AND version=3\` — ideal for Ticketmaster/BookMyShow seat locking!
-- **TTL / Distributed Lease**: Hold seat for 10 mins with Redis \`SET key val NX EX 600\` before confirming payment
+### Locking, Deadlocks & Optimistic Control
+- **Fine-Grained Locking**: Lock per \`spot_id\` or \`account_id\` instead of 1 coarse global lock so unrelated bookings proceed in parallel
+- **Deadlock Prevention (Lock Ordering)**: Transferring \`A\` $\\rightarrow$ \`B\` and \`B\` $\\rightarrow$ \`A\` concurrently deadlocks unless locks are acquired in canonical order (\`min(id1, id2)\` then \`max(id1, id2)\`)!
+- **Optimistic Concurrency (CAS / Version Column)**:
+  - Read \`(seat_status, version=3)\` $\\rightarrow$ \`UPDATE seats SET status='BOOKED', version=4 WHERE id=? AND version=3\` (zero long-held DB locks, retries on conflict)
+- **Distributed Seat Hold (TTL Lease)**: Hold seat for 10 mins via Redis \`SET seat:A1 user_9 NX EX 600\` before payment confirmation
+- **Producer-Consumer (\`BlockingQueue\`)**: Decouples fast event producers from bounded worker thread pools with built-in backpressure
 
 ## 5. Classic Machine Coding Blueprints
 ### 1. Thread-Safe LRU Cache ($O(1)$)
@@ -108,12 +140,23 @@ markmap:
 ### 2. Parking Lot System
 - **Entities**: \`ParkingLot\` (Singleton) $\\rightarrow$ \`Floor[]\` $\\rightarrow$ \`ParkingSpot\` (\`Compact\`, \`Large\`, \`EV\`) $\\rightarrow$ \`Ticket\`
 - **Patterns**: **Strategy** (\`SpotAllocationStrategy\`: nearest-entry via Min-Heap; \`PricingStrategy\`), **Factory** (\`VehicleFactory\`)
+- **Concurrency**: Lock per \`ParkingSpot\` or atomic CAS \`spot.tryOccupy()\` so two cars entering simultaneous gates never get the same spot
 ### 3. Splitwise (Expense Sharing)
 - **Entities**: \`User\`, \`Group\`, \`Expense\`, \`Split\` (\`EqualSplit\`, \`ExactSplit\`, \`PercentSplit\`)
-- **Patterns**: **Strategy** for split validation + balance sheet graph (\`balance[u1][u2]\`); **Simplify Debts** via Min-Heap / Max-Heap greedy matching of net positive vs net negative balances
+- **Patterns**: **Strategy** for split validation + balance graph (\`balance[u1][u2]\`)
+- **Simplify Debts Algorithm**: Compute net balance per user $\\rightarrow$ greedily match largest creditor (\`Max-Heap\`) with largest debtor (\`Min-Heap\`) to minimize total transactions
 ### 4. Elevator System
 - **Entities**: \`ElevatorController\`, \`ElevatorCar\`, \`Request\` (\`floor\`, \`direction\`), \`Door\`, \`Display\`
-- **Scheduling Strategy**: **SCAN / LOOK Algorithm** (serve all requests in current direction before reversing) + **Dispatcher** selecting closest idle/same-direction car
-### 5. Rate Limiter Library (In-Process)
-- **Patterns**: **Strategy** (\`TokenBucket\` vs \`SlidingWindowCounter\`) + **Factory** + per-user \`ReentrantLock\` / \`AtomicReference\` for thread safety
+- **Scheduling Strategy**: **SCAN / LOOK Algorithm** (serve all requests in current direction before reversing) + **Dispatcher** selecting closest idle or same-direction car
+### 5. Movie Ticket Booking (BookMyShow)
+- **Entities**: \`City\`, \`Theatre\`, \`Screen\`, \`Show\`, \`ShowSeat\` (\`AVAILABLE\`, \`LOCKED\`, \`BOOKED\`), \`Booking\`, \`Payment\`
+- **Concurrency**: Lock \`ShowSeat\` list in sorted \`seat_id\` order with **TTL lease** (\`10 mins\`); confirm payment $\\rightarrow$ transition \`LOCKED\` $\\rightarrow$ \`BOOKED\`, or auto-release on timeout
+### 6. Vending Machine (State Pattern)
+- **States**: \`IdleState\` $\\rightarrow$ \`HasMoneyState\` $\\rightarrow$ \`DispensingState\` $\\rightarrow$ \`OutOfStockState\`
+- **Why State Pattern Wins**: Calling \`pressButton()\` in \`IdleState\` rejects cleanly, while \`pressButton()\` in \`HasMoneyState\` validates inventory, computes change, and transitions to \`DispensingState\`
+### 7. Tic-Tac-Toe / Board Game ($O(1)$ Win Check)
+- **Entities**: \`Board\`, \`Player\`, \`Piece\` (\`X\`/\`O\`), \`GameController\`
+- **$O(1)$ Win Detection**: Maintain \`rows[N]\`, \`cols[N]\`, \`diag\`, \`antiDiag\` integer counters (\`+1\` for Player 1, \`-1\` for Player 2); a player wins immediately when \`abs(counter) == N\`!
+### 8. Logging Framework (Chain + Observer + Singleton)
+- **Patterns**: **Singleton** \`Logger\` + **Chain of Responsibility** (\`DebugHandler\` $\\rightarrow$ \`InfoHandler\` $\\rightarrow$ \`ErrorHandler\`) + **Observer** appenders (\`ConsoleAppender\`, \`FileAppender\`, \`AsyncQueueAppender\`)
 `;
