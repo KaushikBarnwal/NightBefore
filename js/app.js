@@ -494,6 +494,9 @@
     const btn = document.getElementById('btn-recall-review-only');
     if (btn) btn.classList.toggle('is-active', reviewOnlyMode);
     showToast(reviewOnlyMode ? 'Review-Only Filter: ON' : 'Review-Only Filter: OFF', '🔁');
+    if (reviewOnlyMode && isActiveRecall) {
+      nextRecallPrompt();
+    }
   }
 
   function setupSvgRecallInteractions() {
@@ -807,20 +810,20 @@
       : subjectId;
 
     if (currentSubject === subjectId && getActiveDataId() === targetDataId) {
-      executeSearch();
+      executeSearch({ skipDropdown: true });
       return;
     }
 
     switchSubject(subjectId, {
       preserveSearch: true,
       onLoaded: () => {
-        setTimeout(() => executeSearch(), 80);
+        setTimeout(() => executeSearch({ skipDropdown: true }), 80);
       }
     });
   }
 
   let searchDebounceTimer = null;
-  function executeSearch() {
+  function executeSearch(options = {}) {
     const input = document.getElementById('search-input');
     const query = input ? input.value.toLowerCase().trim() : '';
     document.querySelectorAll('.search-highlight').forEach(el => el.classList.remove('search-highlight'));
@@ -835,12 +838,14 @@
       return;
     }
 
-    renderGlobalSearchResults(query);
-    if (!allSubjectsPreloaded) {
-      preloadAllActiveSubjects().then(() => {
-        const curQ = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
-        if (curQ === query) renderGlobalSearchResults(curQ);
-      });
+    if (!options.skipDropdown) {
+      renderGlobalSearchResults(query);
+      if (!allSubjectsPreloaded) {
+        preloadAllActiveSubjects().then(() => {
+          const curQ = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+          if (curQ === query) renderGlobalSearchResults(curQ);
+        });
+      }
     }
 
     if (currentRoot && mmInstance) {
