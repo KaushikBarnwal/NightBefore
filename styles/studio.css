@@ -1505,18 +1505,36 @@ circle.markmap-node-circle:hover,
   filter: drop-shadow(0 3px 12px rgba(56, 189, 248, 0.18));
 }
 
-/* Search Highlight Pulse */
-.search-highlight .markmap-foreign > div,
-.search-highlight .markmap-foreign {
+/* Search Highlight Pulse (Desktop default: gentle single-node pulse; hover & mobile: steady border + subtle glow) */
+.search-highlight .markmap-foreign > div {
   border-color: #facc15 !important;
-  background: rgba(234, 179, 8, 0.25) !important;
-  box-shadow: 0 0 25px rgba(250, 204, 21, 0.6) !important;
-  animation: pulse 1s infinite alternate;
+  background: rgba(234, 179, 8, 0.16) !important;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.45) !important;
+  animation: pulse 1.1s ease-in-out infinite alternate;
+}
+
+.search-highlight:hover .markmap-foreign > div,
+.search-highlight .markmap-foreign > div:hover {
+  animation: none !important;
+  transform: scale(1) !important;
+  border-color: #facc15 !important;
+  background: rgba(234, 179, 8, 0.06) !important;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.3) !important;
+}
+
+@media (max-width: 768px), (hover: none) {
+  .search-highlight .markmap-foreign > div {
+    animation: none !important;
+    transform: none !important;
+    border-color: #facc15 !important;
+    background: rgba(234, 179, 8, 0.07) !important;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.32) !important;
+  }
 }
 
 @keyframes pulse {
   from { transform: scale(1); }
-  to { transform: scale(1.05); }
+  to { transform: scale(1.03); }
 }
 
 /* Floating Status & Recall Info HUD */
