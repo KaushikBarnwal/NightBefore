@@ -12,8 +12,20 @@ foreignObject pre, .markmap-node pre, pre {
   padding: 10px 14px !important;
   margin: 6px 0 !important;
   overflow-x: auto !important;
+  touch-action: pan-x !important;
+  overscroll-behavior-x: contain;
   scrollbar-width: thin !important;
   scrollbar-color: rgba(56, 189, 248, 0.35) rgba(15, 23, 42, 0.6) !important;
+}
+
+.markmap-foreign pre.is-scrollable {
+  cursor: grab;
+}
+
+.markmap-foreign pre.is-dragging-scroll,
+.markmap-foreign pre.is-dragging-scroll * {
+  cursor: grabbing !important;
+  user-select: none !important;
 }
 
 /* Sleek Custom Dark Scrollbar with Smooth Rounded Pill Edges */
