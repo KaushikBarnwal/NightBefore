@@ -1,5 +1,15 @@
 {
   "projects": {
     "default": "nightbefore-a42aa"
-  }
+  },
+  "targets": {
+    "nightbefore-a42aa": {
+      "hosting": {
+        "main-site": [
+          "nightbefore"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

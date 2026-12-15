@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "nightbefore",
     "public": ".",
     "ignore": [
       "firebase.json",
