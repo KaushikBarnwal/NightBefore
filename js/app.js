@@ -24,6 +24,7 @@
   let currentDepth = 2;
   let savedDepthBeforeRecall = 2;
   let isActiveRecall = false;
+  let reviewOnlyMode = false;
   let mmInstance = null;
   let currentRoot = null;
   let transformer = null;
@@ -430,11 +431,22 @@
     }
 
     const map = getSubjectRecallMap();
-    let pool = prompts.filter(p => map[p.key] !== 'mastered' && p.key !== currentRecallPromptKey);
-    if (!pool.length) {
-      pool = prompts.filter(p => p.key !== currentRecallPromptKey);
+    let pool;
+    if (reviewOnlyMode) {
+      const reviewPool = prompts.filter(p => map[p.key] === 'review');
+      if (!reviewPool.length) {
+        showToast('No items marked "↻ Review" in this subject yet!', 'ℹ️');
+        return;
+      }
+      pool = reviewPool.filter(p => p.key !== currentRecallPromptKey);
+      if (!pool.length) pool = reviewPool;
+    } else {
+      pool = prompts.filter(p => map[p.key] !== 'mastered' && p.key !== currentRecallPromptKey);
+      if (!pool.length) {
+        pool = prompts.filter(p => p.key !== currentRecallPromptKey);
+      }
+      if (!pool.length) pool = prompts;
     }
-    if (!pool.length) pool = prompts;
 
     const pick = pool[Math.floor(Math.random() * pool.length)];
     currentRecallPromptKey = pick.key;
@@ -475,6 +487,13 @@
     document.body.classList.toggle('active-recall-reveal-all', revealAllMasks);
     const btn = document.getElementById('btn-recall-reveal');
     if (btn) btn.classList.toggle('is-active', revealAllMasks);
+  }
+
+  function toggleReviewOnlyFilter() {
+    reviewOnlyMode = !reviewOnlyMode;
+    const btn = document.getElementById('btn-recall-review-only');
+    if (btn) btn.classList.toggle('is-active', reviewOnlyMode);
+    showToast(reviewOnlyMode ? 'Review-Only Filter: ON' : 'Review-Only Filter: OFF', '🔁');
   }
 
   function setupSvgRecallInteractions() {
@@ -547,7 +566,7 @@
     }
   }
 
-  async function loadSubject(subjectId, depth = 2) {
+  async function loadSubject(subjectId, depth = 2, onLoaded = null) {
     const resolved = resolveSubjectTarget(subjectId);
     latestRequestedSubject = resolved.dataId;
     renderLangSwitcher(subjectId);
@@ -555,20 +574,22 @@
       const rawMarkdown = await ensureSubjectLoaded(resolved.dataId);
       if (latestRequestedSubject !== resolved.dataId || !rawMarkdown) return;
       renderMarkdownTree(subjectId, rawMarkdown, depth);
+      if (typeof onLoaded === 'function') onLoaded();
     } catch (err) {
       console.error(err);
       showToast(`Could not load ${resolved.dataId} curriculum.`, '⚠️');
     }
   }
 
-  function switchSubject(subjectId) {
+  function switchSubject(subjectId, options = {}) {
     currentSubject = subjectId;
     document.querySelectorAll('.sub-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.sub === subjectId);
     });
 
+    hideGlobalSearchResults();
     const searchInput = document.getElementById('search-input');
-    if (searchInput && searchInput.value) {
+    if (searchInput && searchInput.value && !options.preserveSearch) {
       searchInput.value = '';
       document.querySelectorAll('.search-highlight').forEach(el => el.classList.remove('search-highlight'));
     }
@@ -581,7 +602,7 @@
     if (isMobileViewport()) {
       closeMobileSidebar();
     }
-    loadSubject(subjectId, currentDepth);
+    loadSubject(subjectId, currentDepth, options.onLoaded || null);
 
     const scrollActiveBtn = () => {
       const activeBtn = document.querySelector(`.sub-btn[data-sub="${subjectId}"]`);
@@ -667,12 +688,144 @@
     return hasMatch;
   }
 
+  // --- Cross-Subject Global Search ---
+  let allSubjectsPreloaded = false;
+  let preloadPromise = null;
+
+  function getActiveCurriculumEntries() {
+    const entries = [];
+    REGISTRY.forEach(cat => {
+      cat.subjects.forEach(sub => {
+        if (sub.soon) return;
+        if (sub.variants) {
+          Object.entries(sub.variants).forEach(([vKey, v]) => {
+            entries.push({
+              catTitle: cat.title,
+              subjectId: sub.id,
+              variantKey: vKey,
+              dataId: v.dataId,
+              displayName: `${sub.name} (${v.label})`
+            });
+          });
+        } else {
+          entries.push({
+            catTitle: cat.title,
+            subjectId: sub.id,
+            variantKey: null,
+            dataId: sub.id,
+            displayName: sub.name
+          });
+        }
+      });
+    });
+    return entries;
+  }
+
+  function preloadAllActiveSubjects() {
+    if (allSubjectsPreloaded) return Promise.resolve();
+    if (preloadPromise) return preloadPromise;
+    const entries = getActiveCurriculumEntries();
+    preloadPromise = Promise.allSettled(entries.map(e => ensureSubjectLoaded(e.dataId)))
+      .then(() => { allSubjectsPreloaded = true; });
+    return preloadPromise;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function hideGlobalSearchResults() {
+    const box = document.getElementById('global-search-results');
+    if (box) box.classList.remove('visible');
+  }
+
+  function renderGlobalSearchResults(query) {
+    const box = document.getElementById('global-search-results');
+    if (!box) return;
+    if (!query || query.length < 2) {
+      box.classList.remove('visible');
+      return;
+    }
+
+    const activeDataId = getActiveDataId();
+    const matches = [];
+    const entries = getActiveCurriculumEntries();
+
+    entries.forEach(entry => {
+      const md = window.SYNAPSE_DATA && window.SYNAPSE_DATA[entry.dataId];
+      if (!md) return;
+      const lines = md.split('\n');
+      let count = 0;
+      let bestSnippet = '';
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line || line === '---' || line.startsWith('```')) continue;
+        const clean = line.replace(/^#+\s*|^-+\s*|\*\*|`|\[\/?hl\]|\[KEY IDEA\]/gi, '').trim();
+        if (clean.toLowerCase().includes(query)) {
+          count++;
+          if (!bestSnippet) bestSnippet = clean.slice(0, 88);
+        }
+      }
+      if (count > 0) {
+        matches.push({ ...entry, count, bestSnippet, isCurrent: entry.dataId === activeDataId });
+      }
+    });
+
+    matches.sort((a, b) => (b.isCurrent - a.isCurrent) || (b.count - a.count));
+
+    if (!matches.length) {
+      box.innerHTML = `<div class="gs-empty">No matches across any subject for "<strong>${escapeHtml(query)}</strong>"</div>`;
+      box.classList.add('visible');
+      return;
+    }
+
+    const top = matches.slice(0, 8);
+    box.innerHTML = `
+      <div class="gs-header">Matches across ${matches.length} subject${matches.length > 1 ? 's' : ''}</div>
+      ${top.map(m => `
+        <button class="gs-item${m.isCurrent ? ' gs-current' : ''}" onclick="jumpToGlobalSearchResult('${m.subjectId}', ${m.variantKey ? `'${m.variantKey}'` : 'null'})">
+          <div class="gs-item-top">
+            <span class="gs-subject">${escapeHtml(m.displayName)}</span>
+            <span class="gs-count">${m.count} hit${m.count > 1 ? 's' : ''}</span>
+          </div>
+          <div class="gs-snippet">${escapeHtml(m.bestSnippet)}</div>
+        </button>
+      `).join('')}
+    `;
+    box.classList.add('visible');
+  }
+
+  function jumpToGlobalSearchResult(subjectId, variantKey) {
+    hideGlobalSearchResults();
+    if (variantKey) {
+      const variants = loadVariantStore();
+      variants[subjectId] = variantKey;
+      saveVariantStore(variants);
+    }
+    const targetDataId = variantKey
+      ? (subjectById.get(subjectId)?.variants?.[variantKey]?.dataId || subjectId)
+      : subjectId;
+
+    if (currentSubject === subjectId && getActiveDataId() === targetDataId) {
+      executeSearch();
+      return;
+    }
+
+    switchSubject(subjectId, {
+      preserveSearch: true,
+      onLoaded: () => {
+        setTimeout(() => executeSearch(), 80);
+      }
+    });
+  }
+
   let searchDebounceTimer = null;
   function executeSearch() {
     const input = document.getElementById('search-input');
     const query = input ? input.value.toLowerCase().trim() : '';
     document.querySelectorAll('.search-highlight').forEach(el => el.classList.remove('search-highlight'));
     if (!query) {
+      hideGlobalSearchResults();
       if (currentRoot && mmInstance) {
         applyDepthToNode(currentRoot, currentDepth);
         mmInstance.setData(currentRoot);
@@ -681,6 +834,15 @@
       }
       return;
     }
+
+    renderGlobalSearchResults(query);
+    if (!allSubjectsPreloaded) {
+      preloadAllActiveSubjects().then(() => {
+        const curQ = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+        if (curQ === query) renderGlobalSearchResults(curQ);
+      });
+    }
+
     if (currentRoot && mmInstance) {
       applyDepthToNode(currentRoot, currentDepth);
       searchAndExpandTree(currentRoot, query);
@@ -714,6 +876,136 @@
       return;
     }
     searchDebounceTimer = setTimeout(executeSearch, 180);
+  }
+
+  // --- Interview Readiness Dashboard & Progress Export/Import ---
+  function countPromptsInMarkdown(md) {
+    if (!md) return 0;
+    const matches = md.match(/^\s*-\s+\*\*[^*]+\*\*/gm);
+    return matches ? matches.length : 0;
+  }
+
+  async function openReadinessDashboard() {
+    const modal = document.getElementById('readiness-modal');
+    if (!modal) return;
+    modal.classList.add('visible');
+    const bodyEl = document.getElementById('readiness-body');
+    if (bodyEl) bodyEl.innerHTML = '<div class="rd-loading">Calculating readiness across all subjects...</div>';
+    await preloadAllActiveSubjects();
+    renderReadinessDashboard();
+  }
+
+  function closeReadinessDashboard() {
+    const modal = document.getElementById('readiness-modal');
+    if (modal) modal.classList.remove('visible');
+  }
+
+  function renderReadinessDashboard() {
+    const summaryEl = document.getElementById('readiness-summary');
+    const bodyEl = document.getElementById('readiness-body');
+    if (!summaryEl || !bodyEl) return;
+
+    const store = loadRecallStore();
+    const entries = getActiveCurriculumEntries();
+    let totalPrompts = 0;
+    let totalMastered = 0;
+    let totalReview = 0;
+    let practicedSubjects = 0;
+
+    const rowsHtml = entries.map(entry => {
+      const md = window.SYNAPSE_DATA && window.SYNAPSE_DATA[entry.dataId];
+      const total = countPromptsInMarkdown(md);
+      const subMap = store[entry.dataId] || {};
+      const vals = Object.values(subMap);
+      const mastered = vals.filter(v => v === 'mastered').length;
+      const review = vals.filter(v => v === 'review').length;
+
+      totalPrompts += total;
+      totalMastered += mastered;
+      totalReview += review;
+      if (mastered > 0 || review > 0) practicedSubjects++;
+
+      const pct = total > 0 ? Math.min(100, Math.round((mastered / total) * 100)) : 0;
+      return `
+        <div class="rd-row">
+          <div class="rd-row-info">
+            <div class="rd-row-title">${escapeHtml(entry.displayName)}</div>
+            <div class="rd-row-meta">
+              <span class="rd-tag-ok">${mastered} mastered</span>
+              ${review > 0 ? `<span class="rd-tag-warn">${review} review</span>` : ''}
+              <span class="rd-tag-tot">${total} topics</span>
+            </div>
+            <div class="rd-bar"><div class="rd-bar-fill" style="width:${pct}%"></div></div>
+          </div>
+          <button class="rd-practice-btn" onclick="jumpFromDashboard('${entry.subjectId}', ${entry.variantKey ? `'${entry.variantKey}'` : 'null'})">Practice</button>
+        </div>
+      `;
+    }).join('');
+
+    const overallPct = totalPrompts > 0 ? Math.round((totalMastered / totalPrompts) * 100) : 0;
+    summaryEl.innerHTML = `
+      <div class="rd-stat"><span class="rd-stat-val">${overallPct}%</span><span class="rd-stat-lbl">Overall Mastery</span></div>
+      <div class="rd-stat"><span class="rd-stat-val rd-green">${totalMastered}</span><span class="rd-stat-lbl">Mastered</span></div>
+      <div class="rd-stat"><span class="rd-stat-val rd-amber">${totalReview}</span><span class="rd-stat-lbl">Needs Review</span></div>
+      <div class="rd-stat"><span class="rd-stat-val">${practicedSubjects}/${entries.length}</span><span class="rd-stat-lbl">Subjects Started</span></div>
+    `;
+    bodyEl.innerHTML = rowsHtml;
+  }
+
+  function jumpFromDashboard(subjectId, variantKey) {
+    closeReadinessDashboard();
+    if (variantKey) {
+      const variants = loadVariantStore();
+      variants[subjectId] = variantKey;
+      saveVariantStore(variants);
+    }
+    switchSubject(subjectId, {
+      onLoaded: () => {
+        if (!isActiveRecall) toggleActiveRecall();
+      }
+    });
+  }
+
+  function exportRecallProgress() {
+    const payload = {
+      app: 'NightBefore',
+      exportedAt: new Date().toISOString(),
+      recall: loadRecallStore(),
+      variants: loadVariantStore()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'nightbefore-progress.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Progress exported to nightbefore-progress.json', '💾');
+  }
+
+  function importRecallProgress(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || typeof parsed.recall !== 'object') {
+          throw new Error('Invalid progress file');
+        }
+        saveRecallStore(parsed.recall);
+        if (parsed.variants && typeof parsed.variants === 'object') {
+          saveVariantStore(parsed.variants);
+        }
+        refreshNodeEnhancements();
+        renderReadinessDashboard();
+        showToast('Progress imported successfully!', '✅');
+      } catch (err) {
+        showToast('Invalid progress JSON file', '⚠️');
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file);
   }
 
   function isMobileViewport() {
@@ -956,10 +1248,18 @@
       return;
     }
 
-    if (e.key === 'Escape' && activeChordCategory) {
-      disarmChord();
-      showToast('Chord navigation cancelled', '✕');
-      return;
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('readiness-modal');
+      if (modal && modal.classList.contains('visible')) {
+        closeReadinessDashboard();
+        return;
+      }
+      hideGlobalSearchResults();
+      if (activeChordCategory) {
+        disarmChord();
+        showToast('Chord navigation cancelled', '✕');
+        return;
+      }
     }
 
     if (activeChordCategory && /^[a-z]$/i.test(e.key)) {
@@ -1005,6 +1305,13 @@
   window.nextRecallPrompt = nextRecallPrompt;
   window.markCurrentPrompt = markCurrentPrompt;
   window.toggleRevealAllMasks = toggleRevealAllMasks;
+  window.toggleReviewOnlyFilter = toggleReviewOnlyFilter;
+  window.openReadinessDashboard = openReadinessDashboard;
+  window.closeReadinessDashboard = closeReadinessDashboard;
+  window.jumpFromDashboard = jumpFromDashboard;
+  window.exportRecallProgress = exportRecallProgress;
+  window.importRecallProgress = importRecallProgress;
+  window.jumpToGlobalSearchResult = jumpToGlobalSearchResult;
   window.resetFit = resetFit;
   window.handleSearch = handleSearch;
   window.toggleSidebar = toggleSidebar;
@@ -1013,6 +1320,12 @@
   window.toggleFullscreen = toggleFullscreen;
   window.toggleCategory = toggleCategory;
   window.showToast = showToast;
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-wrap')) {
+      hideGlobalSearchResults();
+    }
+  });
 
   let resizeFitTimer = null;
   window.addEventListener('load', init);

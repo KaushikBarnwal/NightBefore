@@ -579,5 +579,47 @@ window.SYNAPSE_REGISTRY = [
         </svg>`
       }
     ]
+  },
+  {
+    id: 'sysdesign',
+    key: '8',
+    title: 'System Design',
+    chordTitle: 'System Design (HLD & LLD)',
+    tooltip: 'System Design: HLD & LLD (Press 8)',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="7" height="5" rx="1" stroke="#38bdf8"/>
+      <rect x="15" y="3" width="7" height="5" rx="1" stroke="#a855f7"/>
+      <rect x="8.5" y="16" width="7" height="5" rx="1" stroke="#22c55e"/>
+      <path d="M5.5 8v3.5h13V8M12 11.5V16" stroke="#94a3b8"/>
+    </svg>`,
+    subjects: [
+      {
+        id: 'hld',
+        key: 'A',
+        name: 'High-Level Design',
+        desc: 'Caching, Sharding & Queues',
+        tooltip: 'HLD: Load Balancers, Redis, Sharding, Kafka & Blueprints (Press 8 then A)',
+        hudLabel: 'High-Level System Design (HLD) Roadmap',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="5" r="2.5" stroke="#38bdf8"/>
+          <circle cx="5" cy="18" r="2.5" stroke="#a855f7"/>
+          <circle cx="19" cy="18" r="2.5" stroke="#22c55e"/>
+          <path d="M12 7.5v3.5m-5.5 4.5L12 11l5.5 4.5" stroke="#7dd3fc"/>
+        </svg>`
+      },
+      {
+        id: 'lld',
+        key: 'B',
+        name: 'Low-Level Design',
+        desc: 'SOLID, Patterns & Machine Coding',
+        tooltip: 'LLD: SOLID, Design Patterns, Concurrency & Machine Coding (Press 8 then B)',
+        hudLabel: 'Low-Level System Design (LLD) Roadmap',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#a855f7"/>
+          <rect x="13" y="13" width="8" height="8" rx="1.5" stroke="#38bdf8"/>
+          <path d="M11 7h6v6" stroke="#c084fc"/>
+        </svg>`
+      }
+    ]
   }
 ];

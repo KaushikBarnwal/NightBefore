@@ -39,7 +39,9 @@ const subjectMap = {
   'django-prep.md': 'django',
   'rag-prep.md': 'rag',
   'langchain-prep.md': 'langchain',
-  'langgraph-prep.md': 'langgraph'
+  'langgraph-prep.md': 'langgraph',
+  'hld-prep.md': 'hld',
+  'lld-prep.md': 'lld'
 };
 
 console.log('🌙 NightBefore: Syncing subjects/ -> data/*.js ...');

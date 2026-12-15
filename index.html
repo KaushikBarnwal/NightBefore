@@ -57,8 +57,9 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
         </span>
-        <input type="text" id="search-input" class="search-input" placeholder="Search topics, traps, keywords (/)..." oninput="handleSearch()" />
+        <input type="text" id="search-input" class="search-input" placeholder="Search across all subjects (/)..." oninput="handleSearch()" />
         <kbd class="search-kbd-hint">/</kbd>
+        <div class="global-search-results" id="global-search-results"></div>
       </div>
     </div>
 
@@ -78,6 +79,15 @@
           <path d="M13 2L3 14h7v8l11-12h-8l0-8z"/>
         </svg>
         <span>Active Recall</span>
+      </button>
+
+      <!-- Readiness Dashboard -->
+      <button class="tool-btn" id="btn-readiness" onclick="openReadinessDashboard()" title="Interview Readiness Dashboard & Progress">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18" stroke="#38bdf8"/>
+          <path d="M7 15l4-4 4 3 5-6" stroke="#22c55e"/>
+        </svg>
+        <span>Readiness</span>
       </button>
 
       <!-- Fit View -->
@@ -131,7 +141,7 @@
             <span class="shortcuts-chevron" id="shortcuts-chevron">▾</span>
           </div>
           <div class="tips-grid" id="tips-grid">
-            <span><kbd>1-7</kbd> Cat ➔ <kbd>A-G</kbd></span>
+            <span><kbd>1-8</kbd> Cat ➔ <kbd>A-G</kbd></span>
             <span><kbd>F</kbd> Fit</span>
             <span><kbd>/</kbd> Search</span>
             <span><kbd>Esc</kbd> Cancel</span>
@@ -173,6 +183,9 @@
           </button>
           <button class="recall-ctrl-btn recall-btn-review" id="btn-recall-review" onclick="markCurrentPrompt('review')" title="Mark current topic for Review Again" disabled>
             <span>↻ Review</span>
+          </button>
+          <button class="recall-ctrl-btn" id="btn-recall-review-only" onclick="toggleReviewOnlyFilter()" title="Practice only items marked for Review">
+            <span>↻ Review Only</span>
           </button>
           <button class="recall-ctrl-btn" id="btn-recall-reveal" onclick="toggleRevealAllMasks()" title="Temporarily reveal/hide blurred answers">
             <span>👁 Reveal</span>
@@ -221,6 +234,26 @@
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- Readiness Dashboard Modal -->
+  <div class="readiness-modal" id="readiness-modal" onclick="if (event.target === this) closeReadinessDashboard()">
+    <div class="readiness-card">
+      <div class="readiness-header">
+        <div>
+          <h2>📊 Interview Readiness Dashboard</h2>
+          <p>Active Recall mastery across all unlocked subjects</p>
+        </div>
+        <button class="readiness-close-btn" onclick="closeReadinessDashboard()" title="Close (Esc)">✕</button>
+      </div>
+      <div class="readiness-summary" id="readiness-summary"></div>
+      <div class="readiness-actions-bar">
+        <button class="readiness-io-btn" onclick="exportRecallProgress()">⬇ Export Progress</button>
+        <button class="readiness-io-btn" onclick="document.getElementById('recall-import-input').click()">⬆ Import Progress</button>
+        <input type="file" id="recall-import-input" accept=".json,application/json" hidden onchange="importRecallProgress(event)" />
+      </div>
+      <div class="readiness-body" id="readiness-body"></div>
+    </div>
   </div>
 
   <!-- Floating Toast Notification -->
