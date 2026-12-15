@@ -409,6 +409,10 @@ header {
   position: relative;
 }
 
+.sidebar.collapsed {
+  width: 64px;
+}
+
 .sidebar-header {
   padding: 14px 16px 10px;
   display: flex;
@@ -813,6 +817,15 @@ header {
 .sidebar.collapsed .cat-title,
 .sidebar.collapsed .cat-meta {
   display: none;
+}
+
+.sidebar.collapsed .cat-header {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.sidebar.collapsed .cat-title-wrap {
+  justify-content: center;
 }
 
 .sidebar.collapsed .category-group {
