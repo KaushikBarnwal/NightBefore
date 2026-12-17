@@ -166,9 +166,8 @@
       <!-- Active Recall Banner -->
       <div class="recall-banner" id="recall-banner">
         <div class="recall-banner-title">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9.5 2A4.5 4.5 0 0 0 5 6.5c0 1.6.8 3 2 3.8v2.7a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-2.7c1.2-.8 2-2.2 2-3.8A4.5 4.5 0 0 0 9.5 2z" stroke="#86efac"/>
-            <path d="M8 17h4m-3 3h2" stroke="#86efac"/>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="#4ade80">
+            <path d="M13 2L3 14h7v8l11-12h-8l0-8z"/>
           </svg>
           <strong>Active Recall</strong>
           <span class="recall-stats-pill" id="recall-stats">0 / 0 Mastered</span>
@@ -179,16 +178,20 @@
             <kbd>N</kbd>
           </button>
           <button class="recall-ctrl-btn recall-btn-good" id="btn-recall-good" onclick="markCurrentPrompt('mastered')" title="Mark current topic as Mastered" disabled>
-            <span>✓ Got It</span>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Got It</span>
           </button>
           <button class="recall-ctrl-btn recall-btn-review" id="btn-recall-review" onclick="markCurrentPrompt('review')" title="Mark current topic for Review Again" disabled>
-            <span>↻ Review</span>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Review</span>
           </button>
           <button class="recall-ctrl-btn" id="btn-recall-review-only" onclick="toggleReviewOnlyFilter()" title="Practice only items marked for Review">
-            <span>↻ Review Only</span>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Review Only</span>
           </button>
           <button class="recall-ctrl-btn" id="btn-recall-reveal" onclick="toggleRevealAllMasks()" title="Temporarily reveal/hide blurred answers">
-            <span>👁 Reveal</span>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Reveal</span>
           </button>
         </div>
       </div>
@@ -241,15 +244,29 @@
     <div class="readiness-card">
       <div class="readiness-header">
         <div>
-          <h2>📊 Interview Readiness Dashboard</h2>
+          <h2>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" stroke="#38bdf8"/>
+              <path d="M7 15l4-4 4 3 5-6" stroke="#22c55e"/>
+            </svg>
+            <span>Interview Readiness Dashboard</span>
+          </h2>
           <p>Active Recall mastery across all unlocked subjects</p>
         </div>
-        <button class="readiness-close-btn" onclick="closeReadinessDashboard()" title="Close (Esc)">✕</button>
+        <button class="readiness-close-btn" onclick="closeReadinessDashboard()" title="Close (Esc)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="readiness-summary" id="readiness-summary"></div>
       <div class="readiness-actions-bar">
-        <button class="readiness-io-btn" onclick="exportRecallProgress()">⬇ Export Progress</button>
-        <button class="readiness-io-btn" onclick="document.getElementById('recall-import-input').click()">⬆ Import Progress</button>
+        <button class="readiness-io-btn" onclick="exportRecallProgress()">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export Progress</span>
+        </button>
+        <button class="readiness-io-btn" onclick="document.getElementById('recall-import-input').click()">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Import Progress</span>
+        </button>
         <input type="file" id="recall-import-input" accept=".json,application/json" hidden onchange="importRecallProgress(event)" />
       </div>
       <div class="readiness-body" id="readiness-body"></div>
