@@ -34,6 +34,7 @@ const subjectMap = {
   'js-ts-prep.md': 'js-ts',
   'html-css-prep.md': 'html-css',
   'react-prep.md': 'react',
+  'nextjs-prep.md': 'nextjs',
   'vue-prep.md': 'vue',
   'node-prep.md': 'node',
   'django-prep.md': 'django',
