@@ -466,10 +466,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'C',
         name: 'Matplotlib & Seaborn',
         desc: 'Statistical Plots & Heatmaps',
-        tooltip: 'Matplotlib & Seaborn: Statistical Plots & Heatmaps (Coming Soon)',
-        soon: true,
-        soonShort: 'Viz',
-        soonMessage: 'Matplotlib & Seaborn Visualization module is coming soon!',
+        tooltip: 'Matplotlib & Seaborn: Architecture, Charts, Stats & Polish (Press 6 then C)',
+        hudLabel: 'Matplotlib & Seaborn Data Visualization Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="20" x2="18" y2="10" stroke="#3b82f6" stroke-width="2.5"/>
           <line x1="12" y1="20" x2="12" y2="4" stroke="#06b6d4" stroke-width="2.5"/>
