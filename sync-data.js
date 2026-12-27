@@ -39,6 +39,7 @@ const subjectMap = {
   'node-prep.md': 'node',
   'django-prep.md': 'django',
   'numpy-prep.md': 'numpy',
+  'pandas-prep.md': 'pandas',
   'rag-prep.md': 'rag',
   'langchain-prep.md': 'langchain',
   'langgraph-prep.md': 'langgraph',

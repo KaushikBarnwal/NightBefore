@@ -453,10 +453,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'B',
         name: 'Pandas DataFrames',
         desc: 'Indexing, GroupBy & Series',
-        tooltip: 'Pandas: Indexing, GroupBy & Series (Coming Soon)',
-        soon: true,
-        soonShort: 'Pandas',
-        soonMessage: 'Pandas Data Analysis module is coming soon!',
+        tooltip: 'Pandas: Internals, CoW, GroupBy, Merges & Time Series (Press 6 then B)',
+        hudLabel: 'Pandas DataFrames, GroupBy & Internals Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="2" stroke="#f43f5e"/>
           <line x1="3" y1="9" x2="21" y2="9" stroke="#f43f5e"/>
