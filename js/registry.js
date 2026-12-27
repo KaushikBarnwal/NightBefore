@@ -439,10 +439,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'A',
         name: 'NumPy Computing',
         desc: 'Arrays, Broadcasting & Math',
-        tooltip: 'NumPy: Arrays, Broadcasting & Math (Coming Soon)',
-        soon: true,
-        soonShort: 'NumPy',
-        soonMessage: 'NumPy Numerical Computing module is coming soon!',
+        tooltip: 'NumPy: Internals, Strides, Broadcasting & Linalg (Press 6 then A)',
+        hudLabel: 'NumPy Numerical Computing & Internals Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="4" width="7" height="7" stroke="#38bdf8"/>
           <rect x="13" y="4" width="7" height="7" stroke="#38bdf8"/>

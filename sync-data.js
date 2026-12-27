@@ -38,6 +38,7 @@ const subjectMap = {
   'vue-prep.md': 'vue',
   'node-prep.md': 'node',
   'django-prep.md': 'django',
+  'numpy-prep.md': 'numpy',
   'rag-prep.md': 'rag',
   'langchain-prep.md': 'langchain',
   'langgraph-prep.md': 'langgraph',
