@@ -123,23 +123,11 @@ window.SYNAPSE_REGISTRY = [
         </svg>`
       },
       {
-        id: 'mongodb',
-        key: 'D',
-        name: 'MongoDB & NoSQL',
-        desc: 'BSON, Aggregations & Shards',
-        tooltip: 'MongoDB: BSON, Aggregations & Sharding (Press 2 then D)',
-        hudLabel: 'MongoDB & NoSQL Internals Roadmap',
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2s-6 6-6 11c0 3.3 2.7 6 6 6s6-2.7 6-6c0-5-6-11-6-11z" stroke="#22c55e" fill="rgba(34,197,94,0.15)"/>
-          <path d="M12 2v17" stroke="#4ade80"/>
-        </svg>`
-      },
-      {
         id: 'postgres',
-        key: 'E',
+        key: 'D',
         name: 'PostgreSQL Engine',
         desc: 'MVCC, WAL, VACUUM & GIN',
-        tooltip: 'PostgreSQL: MVCC, WAL, VACUUM & GIN (Press 2 then E)',
+        tooltip: 'PostgreSQL: MVCC, WAL, VACUUM & GIN (Press 2 then D)',
         hudLabel: 'PostgreSQL Engine Internals Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2C6.5 2 2 6.5 2 12c0 3.5 1.8 6.6 4.5 8.4V17c0-2.2 1.8-4 4-4h3c2.2 0 4 1.8 4 4v3.4c2.7-1.8 4.5-4.9 4.5-8.4 0-5.5-4.5-10-10-10z" stroke="#38bdf8"/>
@@ -149,15 +137,27 @@ window.SYNAPSE_REGISTRY = [
       },
       {
         id: 'mysql',
-        key: 'F',
+        key: 'E',
         name: 'MySQL & InnoDB',
         desc: 'Locking, Binlogs & Indexing',
-        tooltip: 'MySQL: Locking, Binlogs & B+ Trees (Press 2 then F)',
+        tooltip: 'MySQL: Locking, Binlogs & B+ Trees (Press 2 then E)',
         hudLabel: 'MySQL & InnoDB Internals Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 13c3-3 7-4 10-2 2 1 3 4 5 4 1 0 2-1 3-2" stroke="#f59e0b"/>
           <path d="M13 11c1-2 3-3 5-3 2 0 3 1 3 3" stroke="#ea580c"/>
           <circle cx="7" cy="12" r="1" fill="#f59e0b"/>
+        </svg>`
+      },
+      {
+        id: 'mongodb',
+        key: 'F',
+        name: 'MongoDB & NoSQL',
+        desc: 'BSON, Aggregations & Shards',
+        tooltip: 'MongoDB: BSON, Aggregations & Sharding (Press 2 then F)',
+        hudLabel: 'MongoDB & NoSQL Internals Roadmap',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2s-6 6-6 11c0 3.3 2.7 6 6 6s6-2.7 6-6c0-5-6-11-6-11z" stroke="#22c55e" fill="rgba(34,197,94,0.15)"/>
+          <path d="M12 2v17" stroke="#4ade80"/>
         </svg>`
       }
     ]
@@ -329,27 +329,27 @@ window.SYNAPSE_REGISTRY = [
     </svg>`,
     subjects: [
       {
-        id: 'js-ts',
-        key: 'A',
-        name: 'JavaScript & TS',
-        desc: 'V8, Event Loop & Closures',
-        tooltip: 'JavaScript & TypeScript: V8, Event Loop & Generics (Press 5 then A)',
-        hudLabel: 'JavaScript & TypeScript Internals Roadmap',
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="2" stroke="#facc15" fill="rgba(250,204,21,0.15)"/>
-          <path d="M14 10v6m4-3a2 2 0 0 0-2-2h-1v5h1a2 2 0 0 0 2-2z" stroke="#facc15"/>
-        </svg>`
-      },
-      {
         id: 'html-css',
-        key: 'B',
+        key: 'A',
         name: 'HTML5 & Modern CSS',
         desc: 'Flexbox, Grid & Layouts',
-        tooltip: 'HTML5 & Modern CSS: Flexbox, Grid & Layouts (Press 5 then B)',
+        tooltip: 'HTML5 & Modern CSS: Flexbox, Grid & Layouts (Press 5 then A)',
         hudLabel: 'HTML5 & Modern CSS Architecture Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 3l2 15 6 3 6-3 2-15H4z" stroke="#f97316"/>
           <path d="M8 8h8M8 12h7l-.5 4-3.5 1-3.5-1" stroke="#38bdf8"/>
+        </svg>`
+      },
+      {
+        id: 'js-ts',
+        key: 'B',
+        name: 'JavaScript & TS',
+        desc: 'V8, Event Loop & Closures',
+        tooltip: 'JavaScript & TypeScript: V8, Event Loop & Generics (Press 5 then B)',
+        hudLabel: 'JavaScript & TypeScript Internals Roadmap',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" stroke="#facc15" fill="rgba(250,204,21,0.15)"/>
+          <path d="M14 10v6m4-3a2 2 0 0 0-2-2h-1v5h1a2 2 0 0 0 2-2z" stroke="#facc15"/>
         </svg>`
       },
       {
@@ -380,23 +380,11 @@ window.SYNAPSE_REGISTRY = [
         </svg>`
       },
       {
-        id: 'vue',
-        key: 'E',
-        name: 'Vue.js Framework',
-        desc: 'Reactivity, Pinia & Vue 3',
-        tooltip: 'Vue.js: Reactivity, Pinia & Vue 3 (Press 5 then E)',
-        hudLabel: 'Vue.js 3: Reactivity, Composition API, Pinia & Compiler Roadmap',
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h4l6 10 6-10h4L12 21 2 3z" stroke="#22c55e"/>
-          <path d="M6.5 3L12 12.5 17.5 3h-3L12 7.5 9.5 3h-3z" stroke="#10b981"/>
-        </svg>`
-      },
-      {
         id: 'node',
-        key: 'F',
+        key: 'E',
         name: 'Node.js & Express',
         desc: 'Event-Driven I/O & REST',
-        tooltip: 'Node.js & Express: Runtime, Event Loop & REST (Press 5 then F)',
+        tooltip: 'Node.js & Express: Runtime, Event Loop & REST (Press 5 then E)',
         hudLabel: 'Node.js & Express: Runtime, Event Loop, Streams & Web Architecture Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 2.2L20.5 7.1V16.9L12 21.8L3.5 16.9V7.1L12 2.2Z" stroke="#22c55e" stroke-width="2" fill="rgba(34, 197, 94, 0.16)" stroke-linejoin="round"/>
@@ -407,14 +395,26 @@ window.SYNAPSE_REGISTRY = [
       },
       {
         id: 'django',
-        key: 'G',
+        key: 'F',
         name: 'Django & DRF',
         desc: 'MVT, ORM, Auth & APIs',
-        tooltip: 'Django: MVT, ORM, Auth & DRF (Press 5 then G)',
+        tooltip: 'Django: MVT, ORM, Auth & DRF (Press 5 then F)',
         hudLabel: 'Django & DRF: MVT, ORM Optimization, Auth & APIs Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="2" stroke="#10b981" fill="rgba(16,185,129,0.15)"/>
           <path d="M11 7v7a3 3 0 0 1-3 3M15 7v10" stroke="#10b981" stroke-width="2.2"/>
+        </svg>`
+      },
+      {
+        id: 'vue',
+        key: 'G',
+        name: 'Vue.js Framework',
+        desc: 'Reactivity, Pinia & Vue 3',
+        tooltip: 'Vue.js: Reactivity, Pinia & Vue 3 (Press 5 then G)',
+        hudLabel: 'Vue.js 3: Reactivity, Composition API, Pinia & Compiler Roadmap',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h4l6 10 6-10h4L12 21 2 3z" stroke="#22c55e"/>
+          <path d="M6.5 3L12 12.5 17.5 3h-3L12 7.5 9.5 3h-3z" stroke="#10b981"/>
         </svg>`
       }
     ]
@@ -576,30 +576,30 @@ window.SYNAPSE_REGISTRY = [
     </svg>`,
     subjects: [
       {
-        id: 'hld',
+        id: 'lld',
         key: 'A',
+        name: 'Low-Level Design',
+        desc: 'SOLID, Patterns & Machine Coding',
+        tooltip: 'LLD: SOLID, Design Patterns, Concurrency & Machine Coding (Press 8 then A)',
+        hudLabel: 'Low-Level System Design (LLD) Roadmap',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#a855f7"/>
+          <rect x="13" y="13" width="8" height="8" rx="1.5" stroke="#38bdf8"/>
+          <path d="M11 7h6v6" stroke="#c084fc"/>
+        </svg>`
+      },
+      {
+        id: 'hld',
+        key: 'B',
         name: 'High-Level Design',
         desc: 'Caching, Sharding & Queues',
-        tooltip: 'HLD: Load Balancers, Redis, Sharding, Kafka & Blueprints (Press 8 then A)',
+        tooltip: 'HLD: Load Balancers, Redis, Sharding, Kafka & Blueprints (Press 8 then B)',
         hudLabel: 'High-Level System Design (HLD) Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="5" r="2.5" stroke="#38bdf8"/>
           <circle cx="5" cy="18" r="2.5" stroke="#a855f7"/>
           <circle cx="19" cy="18" r="2.5" stroke="#22c55e"/>
           <path d="M12 7.5v3.5m-5.5 4.5L12 11l5.5 4.5" stroke="#7dd3fc"/>
-        </svg>`
-      },
-      {
-        id: 'lld',
-        key: 'B',
-        name: 'Low-Level Design',
-        desc: 'SOLID, Patterns & Machine Coding',
-        tooltip: 'LLD: SOLID, Design Patterns, Concurrency & Machine Coding (Press 8 then B)',
-        hudLabel: 'Low-Level System Design (LLD) Roadmap',
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#a855f7"/>
-          <rect x="13" y="13" width="8" height="8" rx="1.5" stroke="#38bdf8"/>
-          <path d="M11 7h6v6" stroke="#c084fc"/>
         </svg>`
       }
     ]
