@@ -489,10 +489,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'E',
         name: 'TensorFlow & Keras',
         desc: 'Neural Nets & Backprop',
-        tooltip: 'TensorFlow: Neural Nets, Backprop & Tensors (Coming Soon)',
-        soon: true,
-        soonShort: 'TensorFlow',
-        soonMessage: 'TensorFlow & Deep Learning module is coming soon!',
+        tooltip: 'TensorFlow & Keras 3: Graphs, GradientTape, tf.data, Distributed & Serving (Press 6 then E)',
+        hudLabel: 'TensorFlow 2.x & Keras 3 Internals Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2l7 4v12l-7 4-7-4V6l7-4z" stroke="#ea580c"/>
           <path d="M12 6v12M5 8l7 4 7-4" stroke="#f97316"/>
