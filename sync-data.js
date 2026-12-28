@@ -28,6 +28,8 @@ const subjectMap = {
   'dsa-code-java-prep.md': 'dsa-code-java',
   'dsa-code-js-prep.md': 'dsa-code-js',
   'dsa-algo-python-prep.md': 'dsa-algo-python',
+  'dsa-algo-cpp-prep.md': 'dsa-algo-cpp',
+  'dsa-algo-js-prep.md': 'dsa-algo-js',
   'dsa-algo-java-prep.md': 'dsa-algo-java',
   'git-prep.md': 'git',
   'docker-prep.md': 'docker',

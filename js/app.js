@@ -4,6 +4,54 @@
  */
 (function () {
   const REGISTRY = window.SYNAPSE_REGISTRY || [];
+  const TRACKS = window.SYNAPSE_TRACKS || [{ id: 'all', label: 'All', desc: 'Full curriculum' }];
+  const TRACK_STORAGE_KEY = 'nightbefore_track_v1';
+  const HIGH_YIELD_STAR_SVG = `<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>`;
+
+  function loadActiveTrack() {
+    try {
+      const saved = localStorage.getItem(TRACK_STORAGE_KEY);
+      if (saved && TRACKS.some(t => t.id === saved)) return saved;
+    } catch (e) {}
+    return 'all';
+  }
+
+  function saveActiveTrack(trackId) {
+    try {
+      localStorage.setItem(TRACK_STORAGE_KEY, trackId);
+    } catch (e) {}
+  }
+
+  let activeTrack = loadActiveTrack();
+
+  function getTrackObj(trackId) {
+    return TRACKS.find(t => t.id === trackId) || TRACKS[0];
+  }
+
+  function subjectMatchesTrack(sub, trackObj) {
+    if (!trackObj || trackObj.id === 'all') return true;
+    if (trackObj.id === 'hy') return Boolean(sub.highYield);
+    return Array.isArray(trackObj.subjects) && trackObj.subjects.includes(sub.id);
+  }
+
+  function renderTrackBar() {
+    const bar = document.getElementById('sidebar-tracks');
+    if (!bar) return;
+    bar.innerHTML = TRACKS.map(track => {
+      const activeCls = track.id === activeTrack ? ' is-active' : '';
+      const hyCls = track.id === 'hy' ? ' track-pill-hy' : '';
+      const icon = track.id === 'hy' ? HIGH_YIELD_STAR_SVG : '';
+      return `<button class="track-pill${hyCls}${activeCls}" type="button" onclick="selectTrack('${track.id}')" title="${escapeHtml(track.desc || track.label)}">${icon}<span>${escapeHtml(track.label)}</span></button>`;
+    }).join('');
+  }
+
+  function selectTrack(trackId) {
+    if (!TRACKS.some(t => t.id === trackId)) return;
+    activeTrack = trackId;
+    saveActiveTrack(trackId);
+    renderTrackBar();
+    renderSidebar();
+  }
 
   // Build fast lookup tables from the registry
   const categoryById = new Map();
@@ -99,21 +147,42 @@
   function renderSidebar() {
     const container = document.getElementById('sidebar-subjects');
     const badge = document.getElementById('sidebar-badge');
+    const trackObj = getTrackObj(activeTrack);
+    renderTrackBar();
+
+    const filteredCats = REGISTRY.map(cat => ({
+      cat,
+      subjects: cat.subjects.filter(sub => subjectMatchesTrack(sub, trackObj))
+    })).filter(group => group.subjects.length > 0);
+
+    const totalVisibleSubjects = filteredCats.reduce((sum, g) => sum + g.subjects.length, 0);
     if (badge) {
-      badge.textContent = `${REGISTRY.length} Divisions`;
+      badge.textContent = trackObj.id === 'all'
+        ? `${REGISTRY.length} Divisions`
+        : `${totalVisibleSubjects} Topics`;
     }
     if (!container) return;
 
-    container.innerHTML = REGISTRY.map(cat => {
-      const collapsedClass = cat.defaultOpen ? '' : ' collapsed';
-      const buttonsHtml = cat.subjects.map(sub => {
+    const currentParentCat = parentCategoryBySubject.get(currentSubject);
+    const hasCurrentVisible = filteredCats.some(g => g.cat.id === currentParentCat);
+
+    container.innerHTML = filteredCats.map(({ cat, subjects }, idx) => {
+      const shouldOpen = trackObj.id === 'all'
+        ? Boolean(cat.defaultOpen)
+        : (hasCurrentVisible ? cat.id === currentParentCat : idx === 0);
+      const collapsedClass = shouldOpen ? '' : ' collapsed';
+      const buttonsHtml = subjects.map(sub => {
         const activeClass = sub.id === currentSubject ? ' active' : '';
         const disabledClass = sub.soon ? ' sub-disabled' : '';
         const clickHandler = sub.soon
           ? `showToast('${sub.soonMessage.replace(/'/g, "\\'")}', '⏳')`
           : `switchSubject('${sub.id}')`;
-        const nameBlock = sub.soon
-          ? `<div class="sub-name-wrap"><span class="sub-name">${sub.name}</span><span class="badge-soon">SOON</span></div>`
+        const hyBadge = sub.highYield
+          ? `<span class="badge-high-yield" title="High Yield — Top Interview Priority">${HIGH_YIELD_STAR_SVG}</span>`
+          : '';
+        const soonBadge = sub.soon ? `<span class="badge-soon">SOON</span>` : '';
+        const nameBlock = (hyBadge || soonBadge)
+          ? `<div class="sub-name-wrap"><span class="sub-name">${sub.name}</span>${hyBadge}${soonBadge}</div>`
           : `<span class="sub-name">${sub.name}</span>`;
 
         return `
@@ -248,6 +317,16 @@
       const prefs = loadVariantPrefs();
       prefs[subjectId] = variantKey;
       localStorage.setItem(VARIANT_STORAGE_KEY, JSON.stringify(prefs));
+    } catch (e) {}
+  }
+
+  function loadVariantStore() {
+    return loadVariantPrefs();
+  }
+
+  function saveVariantStore(store) {
+    try {
+      localStorage.setItem(VARIANT_STORAGE_KEY, JSON.stringify(store));
     } catch (e) {}
   }
 
@@ -1304,6 +1383,7 @@
 
   // Expose functions used by inline HTML attributes
   window.switchSubject = switchSubject;
+  window.selectTrack = selectTrack;
   window.switchLanguageVariant = switchLanguageVariant;
   window.setExpandDepth = setExpandDepth;
   window.toggleActiveRecall = toggleActiveRecall;

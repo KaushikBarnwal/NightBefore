@@ -453,6 +453,63 @@ header {
   border-radius: 999px;
 }
 
+/* Role-Based Study Track Pills */
+.sidebar-tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(10, 13, 20, 0.96);
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed .sidebar-tracks {
+  display: none;
+}
+
+.track-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.track-pill:hover {
+  color: #f8fafc;
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.track-pill.is-active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #e0f2fe;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.22);
+}
+
+.track-pill-hy svg {
+  color: #facc15;
+  flex-shrink: 0;
+}
+
+.track-pill-hy.is-active {
+  background: rgba(250, 204, 21, 0.16);
+  border-color: rgba(250, 204, 21, 0.55);
+  color: #fef08a;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.22);
+}
+
 /* sidebar-subjects: The ONLY scrollable zone between header and docked footer */
 .sidebar-subjects {
   padding: 8px 8px 16px;
@@ -759,7 +816,18 @@ header {
 .sub-name-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.badge-high-yield {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #facc15;
+  filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.45));
+  flex-shrink: 0;
 }
 
 .badge-soon {
@@ -772,6 +840,7 @@ header {
   padding: 1px 5px;
   border-radius: 4px;
   text-transform: uppercase;
+  flex-shrink: 0;
 }
 
 /* Chord Armed Pulsing Badges */

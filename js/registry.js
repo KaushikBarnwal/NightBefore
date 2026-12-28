@@ -1,8 +1,55 @@
 /**
  * NightBefore Curriculum Registry
- * Single source of truth for all divisions, subjects, SVG icons, chord keys, and HUD labels.
+ * Single source of truth for all divisions, subjects, tracks, SVG icons, chord keys, and HUD labels.
  * Adding a new subject only requires adding an entry here + creating subjects/<id>-prep.md.
  */
+window.SYNAPSE_TRACKS = [
+  { id: 'all', label: 'All', desc: 'Full 9-division curriculum' },
+  { id: 'hy', label: 'High Yield', desc: 'Top-ROI subjects only (last-night focus)' },
+  {
+    id: 'backend',
+    label: 'Backend',
+    desc: 'APIs, DBs, Distributed & Cloud',
+    subjects: [
+      'java', 'python', 'go', 'os', 'networking', 'sql', 'postgres', 'mysql',
+      'dsa', 'dsa-code', 'dsa-algo', 'git', 'docker', 'k8s', 'linux', 'cicd-iac',
+      'node', 'django', 'fastapi', 'spring-boot', 'lld', 'hld', 'behavioral',
+      'aws', 'redis', 'kafka', 'api-protocols', 'web-security', 'observability', 'testing'
+    ]
+  },
+  {
+    id: 'fullstack',
+    label: 'Full-Stack',
+    desc: 'Web UI, APIs, DBs & Security',
+    subjects: [
+      'js-ts', 'python', 'java', 'sql', 'postgres', 'mongodb',
+      'dsa', 'dsa-code', 'dsa-algo', 'git', 'docker',
+      'html-css', 'react', 'nextjs', 'node', 'django', 'fastapi', 'spring-boot', 'vue',
+      'lld', 'hld', 'behavioral', 'redis', 'api-protocols', 'web-security', 'testing'
+    ]
+  },
+  {
+    id: 'ml-ai',
+    label: 'ML / GenAI',
+    desc: 'Data, Deep Learning, RAG & Agents',
+    subjects: [
+      'python', 'cpp', 'sql', 'dsa', 'dsa-code', 'dsa-algo', 'git', 'docker', 'fastapi',
+      'numpy', 'pandas', 'viz', 'stats-prob', 'sklearn', 'tensorflow', 'pytorch',
+      'rag', 'langchain', 'langgraph', 'langsmith', 'llm-internals', 'hld', 'behavioral'
+    ]
+  },
+  {
+    id: 'fresher',
+    label: 'Campus',
+    desc: 'Core CS, DSA, Web & Design',
+    subjects: [
+      'java', 'python', 'cpp', 'os', 'networking', 'sql', 'mysql',
+      'dsa', 'dsa-code', 'dsa-algo', 'git', 'html-css', 'js-ts', 'react',
+      'lld', 'hld', 'behavioral'
+    ]
+  }
+];
+
 window.SYNAPSE_REGISTRY = [
   {
     id: 'languages',
@@ -18,6 +65,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'java',
         key: 'A',
+        highYield: true,
         name: 'Java & JVM',
         desc: 'OOP, JVM & Concurrency',
         tooltip: 'Java: OOP, JVM, Concurrency (Press 1 then A)',
@@ -33,6 +81,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'python',
         key: 'B',
+        highYield: true,
         name: 'Python & CPython',
         desc: 'Internals, GIL & Traps',
         tooltip: 'Python: Internals, GIL, Traps (Press 1 then B)',
@@ -80,6 +129,21 @@ window.SYNAPSE_REGISTRY = [
           <path d="M12.5 8a4 4 0 1 0 0 8h2v-3.5h-2.5" stroke="#06b6d4"/>
           <circle cx="19" cy="12" r="3" stroke="#38bdf8"/>
         </svg>`
+      },
+      {
+        id: 'rust',
+        key: 'F',
+        name: 'Rust Systems',
+        desc: 'Ownership, Lifetimes & Tokio',
+        tooltip: 'Rust: Ownership, Borrowing, Lifetimes, Send/Sync & Async Tokio (Coming Soon)',
+        soon: true,
+        soonShort: 'Rust',
+        soonMessage: 'Rust ownership, lifetimes & async Tokio module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="7" stroke="#f97316"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="#fb923c"/>
+          <circle cx="12" cy="12" r="2.2" fill="#f97316"/>
+        </svg>`
       }
     ]
   },
@@ -98,6 +162,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'os',
         key: 'A',
+        highYield: true,
         name: 'Operating Systems',
         desc: 'Processes, Memory & TLB',
         tooltip: 'Operating Systems: Processes, TLB, Deadlocks (Press 2 then A)',
@@ -111,6 +176,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'networking',
         key: 'B',
+        highYield: true,
         name: 'Computer Networks',
         desc: 'OSI, TCP/UDP & Protocols',
         tooltip: 'Networking: OSI, TCP/UDP, Protocols (Press 2 then B)',
@@ -126,6 +192,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'sql',
         key: 'C',
+        highYield: true,
         name: 'Databases & SQL',
         desc: 'B+ Trees, Joins & ACID',
         tooltip: 'SQL & Databases: B+ Trees, Joins, ACID (Press 2 then C)',
@@ -192,6 +259,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'dsa',
         key: 'A',
+        highYield: true,
         name: 'DS Theory & Blueprint',
         desc: 'Basics, Moderate & Advanced',
         tooltip: 'DS Theory: Basics, Moderate & Advanced (Press 3 then A)',
@@ -208,6 +276,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'dsa-code',
         key: 'B',
+        highYield: true,
         name: 'DS Code & Operations',
         desc: 'Python, C++, Java & JS',
         tooltip: 'Data Structures: Code & Operations in Python, C++, Java, JS/TS (Press 3 then B)',
@@ -243,9 +312,10 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'dsa-algo',
         key: 'C',
+        highYield: true,
         name: 'Algorithm Design',
-        desc: 'Python & Java Patterns',
-        tooltip: 'Algorithm Design & Patterns in Python / Java (Press 3 then C)',
+        desc: 'Python, C++, Java & JS',
+        tooltip: 'Algorithm Design & Patterns in Python, C++, Java, JS/TS (Press 3 then C)',
         defaultVariant: 'python',
         variants: {
           python: {
@@ -253,10 +323,20 @@ window.SYNAPSE_REGISTRY = [
             label: 'Python',
             hudLabel: 'Algorithm Design & Problem-Solving Patterns Roadmap (Python)'
           },
+          cpp: {
+            dataId: 'dsa-algo-cpp',
+            label: 'C++',
+            hudLabel: 'Algorithm Design & Problem-Solving Patterns Roadmap (C++)'
+          },
           java: {
             dataId: 'dsa-algo-java',
             label: 'Java',
             hudLabel: 'Algorithm Design & Problem-Solving Patterns Roadmap (Java)'
+          },
+          js: {
+            dataId: 'dsa-algo-js',
+            label: 'JS / TS',
+            hudLabel: 'Algorithm Design & Problem-Solving Patterns Roadmap (JavaScript / TS)'
           }
         },
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -277,6 +357,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'git',
         key: 'A',
+        highYield: true,
         name: 'Git & GitHub',
         desc: 'Architecture & CLI Mastery',
         tooltip: 'Git & GitHub: Architecture, Commands & Interviews (Press 4 then A)',
@@ -292,6 +373,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'docker',
         key: 'B',
+        highYield: true,
         name: 'Docker & Containers',
         desc: 'Images, Layers & Compose',
         tooltip: 'Docker: Architecture, Images & Compose (Press 4 then B)',
@@ -343,6 +425,20 @@ window.SYNAPSE_REGISTRY = [
           <polyline points="6 10 9 13 6 16" stroke="#facc15"/>
           <line x1="12" y1="16" x2="18" y2="16" stroke="#facc15"/>
         </svg>`
+      },
+      {
+        id: 'cicd-iac',
+        key: 'F',
+        name: 'CI/CD & Terraform',
+        desc: 'Actions, State & Drift',
+        tooltip: 'CI/CD & Terraform: GitHub Actions, IaC State, Modules & Drift (Coming Soon)',
+        soon: true,
+        soonShort: 'CI/CD',
+        soonMessage: 'CI/CD (GitHub Actions) & Terraform IaC module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2" stroke="#8b5cf6"/>
+          <path d="M9 9l6 3-6 3V9z" stroke="#a78bfa" fill="rgba(167,139,250,0.2)"/>
+        </svg>`
       }
     ]
   },
@@ -373,6 +469,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'js-ts',
         key: 'B',
+        highYield: true,
         name: 'JavaScript & TS',
         desc: 'V8, Event Loop & Closures',
         tooltip: 'JavaScript & TypeScript: V8, Event Loop & Generics (Press 5 then B)',
@@ -385,6 +482,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'react',
         key: 'C',
+        highYield: true,
         name: 'React Ecosystem',
         desc: 'Virtual DOM, Fiber & Hooks',
         tooltip: 'React: Virtual DOM, Fiber & Hooks (Press 5 then C)',
@@ -412,6 +510,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'node',
         key: 'E',
+        highYield: true,
         name: 'Node.js & Express',
         desc: 'Event-Driven I/O & REST',
         tooltip: 'Node.js & Express: Runtime, Event Loop & REST (Press 5 then E)',
@@ -452,6 +551,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'spring-boot',
         key: 'H',
+        highYield: true,
         name: 'Spring Boot & JPA',
         desc: 'IoC, AOP, Security & REST',
         tooltip: 'Spring Boot: IoC, Auto-Config, JPA/Hibernate & Transactions (Coming Soon)',
@@ -505,6 +605,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'pandas',
         key: 'B',
+        highYield: true,
         name: 'Pandas DataFrames',
         desc: 'Indexing, GroupBy & Series',
         tooltip: 'Pandas: Internals, CoW, GroupBy, Merges & Time Series (Press 6 then B)',
@@ -546,6 +647,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'sklearn',
         key: 'E',
+        highYield: true,
         name: 'Scikit-Learn (ML)',
         desc: 'Pipelines, Trees & Metrics',
         tooltip: 'Scikit-Learn: Pipelines, Regularization, Ensembles & Metrics (Press 6 then E)',
@@ -572,6 +674,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'pytorch',
         key: 'G',
+        highYield: true,
         name: 'PyTorch & Deep Learning',
         desc: 'Autograd, DDP & FSDP',
         tooltip: 'PyTorch: Autograd, nn.Module, DataLoader, torch.compile & FSDP (Coming Soon)',
@@ -600,6 +703,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'rag',
         key: 'A',
+        highYield: true,
         name: 'RAG & Vector Search',
         desc: 'Embeddings, Chunking & Rerank',
         tooltip: 'RAG: Chunking, Vector DBs, Hybrid Search & Evals (Press 7 then A)',
@@ -650,6 +754,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'llm-internals',
         key: 'E',
+        highYield: true,
         name: 'LLM Internals & MCP',
         desc: 'KV Cache, LoRA & vLLM',
         tooltip: 'LLM Internals: Attention, KV Cache, LoRA/DPO, vLLM & MCP (Coming Soon)',
@@ -680,6 +785,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'lld',
         key: 'A',
+        highYield: true,
         name: 'Low-Level Design',
         desc: 'SOLID, Patterns & Machine Coding',
         tooltip: 'LLD: SOLID, Design Patterns, Concurrency & Machine Coding (Press 8 then A)',
@@ -693,6 +799,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'hld',
         key: 'B',
+        highYield: true,
         name: 'High-Level Design',
         desc: 'Caching, Sharding & Queues',
         tooltip: 'HLD: Load Balancers, Redis, Sharding, Kafka & Blueprints (Press 8 then B)',
@@ -702,6 +809,21 @@ window.SYNAPSE_REGISTRY = [
           <circle cx="5" cy="18" r="2.5" stroke="#a855f7"/>
           <circle cx="19" cy="18" r="2.5" stroke="#22c55e"/>
           <path d="M12 7.5v3.5m-5.5 4.5L12 11l5.5 4.5" stroke="#7dd3fc"/>
+        </svg>`
+      },
+      {
+        id: 'behavioral',
+        key: 'C',
+        highYield: true,
+        name: 'Behavioral (STAR)',
+        desc: 'Stories, L4–L6 & Trade-offs',
+        tooltip: 'Behavioral: STAR Method, Conflict, Ownership & Leadership Stories (Coming Soon)',
+        soon: true,
+        soonShort: 'STAR',
+        soonMessage: 'Behavioral (STAR) & L4–L6 Leadership Cheatsheet is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#facc15"/>
+          <path d="M8 9h8M8 13h5" stroke="#fde047"/>
         </svg>`
       }
     ]
@@ -732,6 +854,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'redis',
         key: 'B',
+        highYield: true,
         name: 'Redis & Caching',
         desc: 'Structures, Eviction & Locks',
         tooltip: 'Redis: Data Structures, Persistence, Eviction & Distributed Locks (Coming Soon)',
@@ -747,6 +870,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'kafka',
         key: 'C',
+        highYield: true,
         name: 'Kafka & Streaming',
         desc: 'Partitions, Offsets & DLQ',
         tooltip: 'Kafka: Partitions, Consumer Groups, EOS & Rebalancing (Coming Soon)',
@@ -778,6 +902,7 @@ window.SYNAPSE_REGISTRY = [
       {
         id: 'web-security',
         key: 'E',
+        highYield: true,
         name: 'Auth & Web Security',
         desc: 'OAuth2, JWT, OWASP & CORS',
         tooltip: 'Security: OAuth 2.0, OIDC, JWT, Session, OWASP Top 10 & CORS (Coming Soon)',
@@ -787,6 +912,35 @@ window.SYNAPSE_REGISTRY = [
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#22c55e" fill="rgba(34,197,94,0.12)"/>
           <path d="M9 12l2 2 4-4" stroke="#4ade80"/>
+        </svg>`
+      },
+      {
+        id: 'observability',
+        key: 'F',
+        name: 'Observability & SLOs',
+        desc: 'Prometheus, Grafana & OTel',
+        tooltip: 'Observability: Metrics, Logs, Traces, Prometheus, Grafana, OTel & SLOs (Coming Soon)',
+        soon: true,
+        soonShort: 'Obs/OTel',
+        soonMessage: 'Observability (Prometheus, Grafana, OTel & SLOs) module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l4-5 4 3 5-8 5 6" stroke="#38bdf8"/>
+          <circle cx="16" cy="7" r="1.5" fill="#22c55e"/>
+          <line x1="3" y1="20" x2="21" y2="20" stroke="#64748b"/>
+        </svg>`
+      },
+      {
+        id: 'testing',
+        key: 'G',
+        name: 'Testing & Mocking',
+        desc: 'Unit, Integration & Load',
+        tooltip: 'Testing: Test Pyramid, Mocking, Contract, E2E & Load Testing (Coming Soon)',
+        soon: true,
+        soonShort: 'Testing',
+        soonMessage: 'Testing, Mocking & Load Testing module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" stroke="#2dd4bf"/>
+          <line x1="7.5" y1="14" x2="16.5" y2="14" stroke="#5eead4"/>
         </svg>`
       }
     ]
