@@ -479,10 +479,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'D',
         name: 'Scikit-Learn (ML)',
         desc: 'Pipelines, Trees & Metrics',
-        tooltip: 'Scikit-Learn: Pipelines, Trees & Metrics (Coming Soon)',
-        soon: true,
-        soonShort: 'Sklearn',
-        soonMessage: 'Scikit-Learn Machine Learning module is coming soon!',
+        tooltip: 'Scikit-Learn: Pipelines, Regularization, Ensembles & Metrics (Press 6 then D)',
+        hudLabel: 'Scikit-Learn & Classical ML Interview Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="6" cy="6" r="3" stroke="#f59e0b"/>
           <circle cx="18" cy="18" r="3" stroke="#f59e0b"/>

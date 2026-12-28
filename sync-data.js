@@ -41,6 +41,7 @@ const subjectMap = {
   'numpy-prep.md': 'numpy',
   'pandas-prep.md': 'pandas',
   'viz-prep.md': 'viz',
+  'sklearn-prep.md': 'sklearn',
   'rag-prep.md': 'rag',
   'langchain-prep.md': 'langchain',
   'langgraph-prep.md': 'langgraph',
