@@ -65,6 +65,21 @@ window.SYNAPSE_REGISTRY = [
           <ellipse cx="12" cy="12" rx="10" ry="6" stroke="#818cf8"/>
           <path d="M7 10v4m0-2h2a1 1 0 0 0 1-1v0a1 1 0 0 0-1-1H7zm5-2v4m0-1h1.5a1 1 0 0 0 1-1v0a1 1 0 0 0-1-1H12zm4 2v4" stroke="#a5b4fc"/>
         </svg>`
+      },
+      {
+        id: 'go',
+        key: 'E',
+        name: 'Go (Golang)',
+        desc: 'Goroutines, GMP & Context',
+        tooltip: 'Go: Goroutines, Channels, GMP Scheduler & Interfaces (Coming Soon)',
+        soon: true,
+        soonShort: 'Go',
+        soonMessage: 'Go (Golang) concurrency & runtime internals module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10h4M2 13h5" stroke="#22d3ee"/>
+          <path d="M12.5 8a4 4 0 1 0 0 8h2v-3.5h-2.5" stroke="#06b6d4"/>
+          <circle cx="19" cy="12" r="3" stroke="#38bdf8"/>
+        </svg>`
       }
     ]
   },
@@ -313,6 +328,21 @@ window.SYNAPSE_REGISTRY = [
           <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" stroke="#f97316"/>
           <line x1="4" y1="22" x2="4" y2="15" stroke="#f97316"/>
         </svg>`
+      },
+      {
+        id: 'linux',
+        key: 'E',
+        name: 'Linux & Shell / Bash',
+        desc: 'Signals, Pipes & Debugging',
+        tooltip: 'Linux & Bash: Processes, Permissions, grep/awk/sed & Debugging (Coming Soon)',
+        soon: true,
+        soonShort: 'Linux',
+        soonMessage: 'Linux & Shell / Bash debugging module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2" stroke="#eab308"/>
+          <polyline points="6 10 9 13 6 16" stroke="#facc15"/>
+          <line x1="12" y1="16" x2="18" y2="16" stroke="#facc15"/>
+        </svg>`
       }
     ]
   },
@@ -406,11 +436,39 @@ window.SYNAPSE_REGISTRY = [
         </svg>`
       },
       {
-        id: 'vue',
+        id: 'fastapi',
         key: 'G',
+        name: 'FastAPI & Async',
+        desc: 'ASGI, Pydantic & AI APIs',
+        tooltip: 'FastAPI: Async ASGI, Pydantic v2, DI & Streaming (Coming Soon)',
+        soon: true,
+        soonShort: 'FastAPI',
+        soonMessage: 'FastAPI & Async Python APIs module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" stroke="#14b8a6"/>
+          <path d="M13 6l-5 7h4l-1 5 5-7h-4l1-5z" stroke="#2dd4bf" fill="rgba(45,212,191,0.2)"/>
+        </svg>`
+      },
+      {
+        id: 'spring-boot',
+        key: 'H',
+        name: 'Spring Boot & JPA',
+        desc: 'IoC, AOP, Security & REST',
+        tooltip: 'Spring Boot: IoC, Auto-Config, JPA/Hibernate & Transactions (Coming Soon)',
+        soon: true,
+        soonShort: 'Spring Boot',
+        soonMessage: 'Spring Boot & JPA Enterprise Backend module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 5c-4 0-8 1.5-10.5 4.5C6 12.5 5 16 5 19c3 0 6.5-1 9.5-3.5C17.5 13 19 9 19 5z" stroke="#22c55e"/>
+          <path d="M5 19c4-4 7-7 11-10" stroke="#4ade80"/>
+        </svg>`
+      },
+      {
+        id: 'vue',
+        key: 'I',
         name: 'Vue.js Framework',
         desc: 'Reactivity, Pinia & Vue 3',
-        tooltip: 'Vue.js: Reactivity, Pinia & Vue 3 (Press 5 then G)',
+        tooltip: 'Vue.js: Reactivity, Pinia & Vue 3 (Press 5 then I)',
         hudLabel: 'Vue.js 3: Reactivity, Composition API, Pinia & Compiler Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 3h4l6 10 6-10h4L12 21 2 3z" stroke="#22c55e"/>
@@ -471,11 +529,26 @@ window.SYNAPSE_REGISTRY = [
         </svg>`
       },
       {
-        id: 'sklearn',
+        id: 'stats-prob',
         key: 'D',
+        name: 'Stats, Prob & A/B',
+        desc: 'Bayes, p-Value & Testing',
+        tooltip: 'Stats & Probability: Bayes, CLT, Hypothesis Testing & A/B (Coming Soon)',
+        soon: true,
+        soonShort: 'Stats',
+        soonMessage: 'Statistics, Probability & A/B Testing module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 18c2.5 0 3.5-12 9-12s6.5 12 9 12" stroke="#ec4899"/>
+          <line x1="3" y1="19" x2="21" y2="19" stroke="#f472b6"/>
+          <line x1="12" y1="6" x2="12" y2="19" stroke="#f472b6" stroke-dasharray="2 2"/>
+        </svg>`
+      },
+      {
+        id: 'sklearn',
+        key: 'E',
         name: 'Scikit-Learn (ML)',
         desc: 'Pipelines, Trees & Metrics',
-        tooltip: 'Scikit-Learn: Pipelines, Regularization, Ensembles & Metrics (Press 6 then D)',
+        tooltip: 'Scikit-Learn: Pipelines, Regularization, Ensembles & Metrics (Press 6 then E)',
         hudLabel: 'Scikit-Learn & Classical ML Interview Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="6" cy="6" r="3" stroke="#f59e0b"/>
@@ -486,14 +559,28 @@ window.SYNAPSE_REGISTRY = [
       },
       {
         id: 'tensorflow',
-        key: 'E',
+        key: 'F',
         name: 'TensorFlow & Keras',
         desc: 'Neural Nets & Backprop',
-        tooltip: 'TensorFlow & Keras 3: Graphs, GradientTape, tf.data, Distributed & Serving (Press 6 then E)',
+        tooltip: 'TensorFlow & Keras 3: Graphs, GradientTape, tf.data, Distributed & Serving (Press 6 then F)',
         hudLabel: 'TensorFlow 2.x & Keras 3 Internals Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2l7 4v12l-7 4-7-4V6l7-4z" stroke="#ea580c"/>
           <path d="M12 6v12M5 8l7 4 7-4" stroke="#f97316"/>
+        </svg>`
+      },
+      {
+        id: 'pytorch',
+        key: 'G',
+        name: 'PyTorch & Deep Learning',
+        desc: 'Autograd, DDP & FSDP',
+        tooltip: 'PyTorch: Autograd, nn.Module, DataLoader, torch.compile & FSDP (Coming Soon)',
+        soon: true,
+        soonShort: 'PyTorch',
+        soonMessage: 'PyTorch & Deep Learning Internals module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.5 1.5A7 7 0 1 1 7 7" stroke="#ee4c2c"/>
+          <circle cx="16.5" cy="5.5" r="1.2" fill="#f97316"/>
         </svg>`
       }
     ]
@@ -559,6 +646,21 @@ window.SYNAPSE_REGISTRY = [
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="#f59e0b"/>
         </svg>`
+      },
+      {
+        id: 'llm-internals',
+        key: 'E',
+        name: 'LLM Internals & MCP',
+        desc: 'KV Cache, LoRA & vLLM',
+        tooltip: 'LLM Internals: Attention, KV Cache, LoRA/DPO, vLLM & MCP (Coming Soon)',
+        soon: true,
+        soonShort: 'LLM & MCP',
+        soonMessage: 'LLM Internals, Inference & MCP module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="6" width="12" height="12" rx="2" stroke="#c084fc"/>
+          <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#a855f7"/>
+          <circle cx="12" cy="12" r="2" fill="#e879f9"/>
+        </svg>`
       }
     ]
   },
@@ -600,6 +702,91 @@ window.SYNAPSE_REGISTRY = [
           <circle cx="5" cy="18" r="2.5" stroke="#a855f7"/>
           <circle cx="19" cy="18" r="2.5" stroke="#22c55e"/>
           <path d="M12 7.5v3.5m-5.5 4.5L12 11l5.5 4.5" stroke="#7dd3fc"/>
+        </svg>`
+      }
+    ]
+  },
+  {
+    id: 'cloud',
+    key: '9',
+    title: 'Cloud, Security & Reliability',
+    chordTitle: 'Cloud, Security & Reliability',
+    tooltip: 'Cloud, Security & Reliability (Press 9)',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" stroke="#38bdf8"/>
+    </svg>`,
+    subjects: [
+      {
+        id: 'aws',
+        key: 'A',
+        name: 'AWS & Cloud Core',
+        desc: 'IAM, VPC, S3, RDS & SQS',
+        tooltip: 'AWS Core: IAM, VPC, EC2/ECS, S3, RDS, Lambda & SQS (Coming Soon)',
+        soon: true,
+        soonShort: 'AWS',
+        soonMessage: 'AWS & Cloud Architecture module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" stroke="#f59e0b"/>
+        </svg>`
+      },
+      {
+        id: 'redis',
+        key: 'B',
+        name: 'Redis & Caching',
+        desc: 'Structures, Eviction & Locks',
+        tooltip: 'Redis: Data Structures, Persistence, Eviction & Distributed Locks (Coming Soon)',
+        soon: true,
+        soonShort: 'Redis',
+        soonMessage: 'Redis & Caching Internals module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 22 7 12 12 2 7 12 2" stroke="#ef4444" fill="rgba(239,68,68,0.18)"/>
+          <polyline points="2 12 12 17 22 12" stroke="#f87171"/>
+          <polyline points="2 17 12 22 22 17" stroke="#ef4444"/>
+        </svg>`
+      },
+      {
+        id: 'kafka',
+        key: 'C',
+        name: 'Kafka & Streaming',
+        desc: 'Partitions, Offsets & DLQ',
+        tooltip: 'Kafka: Partitions, Consumer Groups, EOS & Rebalancing (Coming Soon)',
+        soon: true,
+        soonShort: 'Kafka',
+        soonMessage: 'Kafka & Event Streaming module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="12" r="2.5" stroke="#38bdf8"/>
+          <circle cx="18" cy="6" r="2.5" stroke="#22c55e"/>
+          <circle cx="18" cy="18" r="2.5" stroke="#a855f7"/>
+          <path d="M8.5 11l7-4M8.5 13l7 4" stroke="#94a3b8"/>
+        </svg>`
+      },
+      {
+        id: 'api-protocols',
+        key: 'D',
+        name: 'API Protocols',
+        desc: 'REST, GraphQL, gRPC & WS',
+        tooltip: 'API Protocols: REST vs GraphQL vs gRPC vs WebSockets & SSE (Coming Soon)',
+        soon: true,
+        soonShort: 'APIs',
+        soonMessage: 'API Protocols (REST, GraphQL, gRPC, WebSockets) module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 10l-4 4 4 4" stroke="#38bdf8"/>
+          <path d="M17 6l4 4-4 4" stroke="#22c55e"/>
+          <line x1="14" y1="4" x2="10" y2="20" stroke="#94a3b8"/>
+        </svg>`
+      },
+      {
+        id: 'web-security',
+        key: 'E',
+        name: 'Auth & Web Security',
+        desc: 'OAuth2, JWT, OWASP & CORS',
+        tooltip: 'Security: OAuth 2.0, OIDC, JWT, Session, OWASP Top 10 & CORS (Coming Soon)',
+        soon: true,
+        soonShort: 'Security',
+        soonMessage: 'Auth & Web Security (OAuth2, JWT, OWASP) module is coming soon!',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#22c55e" fill="rgba(34,197,94,0.12)"/>
+          <path d="M9 12l2 2 4-4" stroke="#4ade80"/>
         </svg>`
       }
     ]
