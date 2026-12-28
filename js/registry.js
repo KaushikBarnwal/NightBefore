@@ -59,10 +59,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'D',
         name: 'PHP & Zend Engine',
         desc: 'OPcache, Lifecycle & PSR',
-        tooltip: 'PHP: OPcache, Lifecycle & PSR (Coming Soon)',
-        soon: true,
-        soonShort: 'PHP',
-        soonMessage: 'PHP & Zend Engine module is coming soon!',
+        tooltip: 'PHP 8.x: Zend Engine, OPcache, CoW, PDO, PSR & Security (Press 1 then D)',
+        hudLabel: 'PHP 8.x & Zend Engine Internals Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <ellipse cx="12" cy="12" rx="10" ry="6" stroke="#818cf8"/>
           <path d="M7 10v4m0-2h2a1 1 0 0 0 1-1v0a1 1 0 0 0-1-1H7zm5-2v4m0-1h1.5a1 1 0 0 0 1-1v0a1 1 0 0 0-1-1H12zm4 2v4" stroke="#a5b4fc"/>

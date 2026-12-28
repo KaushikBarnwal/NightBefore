@@ -15,6 +15,7 @@ const subjectMap = {
   'java-prep.md': 'java',
   'python-prep.md': 'python',
   'cpp-prep.md': 'cpp',
+  'php-prep.md': 'php',
   'os-prep.md': 'os',
   'networking-prep.md': 'networking',
   'sql-prep.md': 'sql',
