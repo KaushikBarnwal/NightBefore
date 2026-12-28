@@ -665,6 +665,15 @@
 
   function switchSubject(subjectId, options = {}) {
     currentSubject = subjectId;
+
+    // If user jumps via chord, search, or dashboard to a subject hidden by current track, reveal it
+    const subObj = subjectById.get(subjectId);
+    if (subObj && activeTrack !== 'all' && !subjectMatchesTrack(subObj, getTrackObj(activeTrack))) {
+      activeTrack = 'all';
+      saveActiveTrack('all');
+      renderSidebar();
+    }
+
     document.querySelectorAll('.sub-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.sub === subjectId);
     });
@@ -808,7 +817,13 @@
     if (preloadPromise) return preloadPromise;
     const entries = getActiveCurriculumEntries();
     preloadPromise = Promise.allSettled(entries.map(e => ensureSubjectLoaded(e.dataId)))
-      .then(() => { allSubjectsPreloaded = true; });
+      .then((results) => {
+        if (results.every(r => r.status === 'fulfilled')) {
+          allSubjectsPreloaded = true;
+        } else {
+          preloadPromise = null;
+        }
+      });
     return preloadPromise;
   }
 
@@ -1074,11 +1089,11 @@
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        if (!parsed || typeof parsed.recall !== 'object') {
+        if (!parsed || !parsed.recall || typeof parsed.recall !== 'object' || Array.isArray(parsed.recall)) {
           throw new Error('Invalid progress file');
         }
         saveRecallStore(parsed.recall);
-        if (parsed.variants && typeof parsed.variants === 'object') {
+        if (parsed.variants && typeof parsed.variants === 'object' && !Array.isArray(parsed.variants)) {
           saveVariantStore(parsed.variants);
         }
         refreshNodeEnhancements();
@@ -1164,7 +1179,7 @@
     if (wasCollapsed) {
       expandCategory(catId);
       const cat = categoryById.get(catId);
-      if (cat && !isMobileViewport()) armChord(cat.key);
+      if (cat && !isMobileViewport()) armChord(cat.key, { skipExpand: true });
     } else {
       targetEl.classList.add('collapsed');
       disarmChord();
@@ -1175,13 +1190,19 @@
   let activeChordCategory = null;
   let chordTimeout = null;
 
-  function armChord(categoryNum) {
+  function armChord(categoryNum, options = {}) {
     disarmChord();
     const cat = categoryByKey.get(categoryNum);
     if (!cat) return;
 
+    if (!document.getElementById('cat-' + cat.id) && activeTrack !== 'all') {
+      activeTrack = 'all';
+      saveActiveTrack('all');
+      renderSidebar();
+    }
+
     activeChordCategory = categoryNum;
-    expandCategory(cat.id);
+    if (!options.skipExpand) expandCategory(cat.id);
     const groupEl = document.getElementById('cat-' + cat.id);
     if (groupEl) groupEl.classList.add('chord-armed');
 
@@ -1321,16 +1342,19 @@
     switchSubject('java');
   }
 
-  // Interactive Keyboard Shortcuts (1-6 Accordion Chords, F, R, N, /, Ctrl+B)
+  // Interactive Keyboard Shortcuts (1-9 Accordion Chords, F, R, N, L, /, Ctrl+B)
   window.addEventListener('keydown', (e) => {
-    if (document.activeElement && document.activeElement.tagName === 'INPUT') {
-      if (e.key === 'Escape') {
-        document.activeElement.value = '';
+    const active = document.activeElement;
+    if (active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable)) {
+      if (e.key === 'Escape' && active.tagName === 'INPUT') {
+        active.value = '';
         handleSearch();
-        document.activeElement.blur();
+        active.blur();
       }
       return;
     }
+
+    const hasModifier = e.ctrlKey || e.metaKey || e.altKey;
 
     if (e.key === 'Escape') {
       const modal = document.getElementById('readiness-modal');
@@ -1345,6 +1369,15 @@
         return;
       }
     }
+
+    if (e.key.toLowerCase() === 'b' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      toggleSidebar();
+      return;
+    }
+
+    // Don't hijack browser shortcuts like Ctrl+R, Ctrl+F, Ctrl+L, Ctrl+N
+    if (hasModifier) return;
 
     if (activeChordCategory && /^[a-z]$/i.test(e.key)) {
       if (handleChordKey(e.key)) {
@@ -1375,9 +1408,6 @@
       e.preventDefault();
       const input = document.getElementById('search-input');
       if (input) input.focus();
-    } else if (e.key.toLowerCase() === 'b' && (e.ctrlKey || e.metaKey)) {
-      e.preventDefault();
-      toggleSidebar();
     }
   });
 

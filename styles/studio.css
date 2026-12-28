@@ -294,6 +294,7 @@ body {
   color: var(--text-main);
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -871,6 +872,8 @@ header {
   border-radius: var(--radius-md);
   font-size: 0.85rem;
   font-weight: 600;
+  line-height: 1.4;
+  max-width: min(560px, calc(100vw - 48px));
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1028,11 +1031,14 @@ header {
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.search-wrap:focus-within {
+  max-width: 500px;
+}
+
 .search-input:focus {
   background: rgba(15, 23, 42, 0.95);
   border-color: var(--accent-blue);
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
-  max-width: 500px;
 }
 
 .search-icon {
