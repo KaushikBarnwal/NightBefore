@@ -47,10 +47,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'C',
         name: 'C & C++ Systems',
         desc: 'Pointers, Memory & STL',
-        tooltip: 'C & C++: Pointers, Memory & STL (Coming Soon)',
-        soon: true,
-        soonShort: 'C/C++',
-        soonMessage: 'C & C++ Systems Programming module is coming soon!',
+        tooltip: 'C & C++: Pointers, RAII, vtable, Move Semantics, STL & Concurrency (Press 1 then C)',
+        hudLabel: 'C & C++ Systems Programming & Internals Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M16 8h4m-2-2v4m2 4h4m-2-2v4" stroke="#38bdf8"/>
           <path d="M10 9a4 4 0 0 0-8 0v6a4 4 0 0 0 8 0" stroke="#0284c7" stroke-width="2.2"/>

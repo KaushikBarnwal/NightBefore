@@ -14,6 +14,7 @@ if (!fs.existsSync(dataDir)) {
 const subjectMap = {
   'java-prep.md': 'java',
   'python-prep.md': 'python',
+  'cpp-prep.md': 'cpp',
   'os-prep.md': 'os',
   'networking-prep.md': 'networking',
   'sql-prep.md': 'sql',
