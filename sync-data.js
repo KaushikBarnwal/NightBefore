@@ -48,6 +48,7 @@ const subjectMap = {
   'rag-prep.md': 'rag',
   'langchain-prep.md': 'langchain',
   'langgraph-prep.md': 'langgraph',
+  'langsmith-prep.md': 'langsmith',
   'hld-prep.md': 'hld',
   'lld-prep.md': 'lld'
 };

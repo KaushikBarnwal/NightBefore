@@ -554,10 +554,8 @@ window.SYNAPSE_REGISTRY = [
         key: 'D',
         name: 'LangSmith & LLMOps',
         desc: 'Tracing, Evals & Datasets',
-        tooltip: 'LangSmith: Trace Trees, LLM-as-a-Judge & Monitoring (Coming Soon)',
-        soon: true,
-        soonShort: 'LangSmith',
-        soonMessage: 'LangSmith & LLMOps Observability module is coming soon!',
+        tooltip: 'LangSmith & LLMOps: Tracing, Datasets, Evals, Judges & Monitoring (Press 7 then D)',
+        hudLabel: 'LangSmith & LLMOps Observability Roadmap',
         icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="#f59e0b"/>
         </svg>`
